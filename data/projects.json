@@ -1056,10 +1056,10 @@
   },
   {
     "slug": "feice",
-    "title": "V FEICE",
+    "title": "V FEICE",
     "subtitle": "Feira de Integração Científica do Campus Estância",
     "edition": "5ª edição · 2025",
-    "year": "2025",
+    "year": "2026",
     "with": "IFS Campus Estância",
     "url": "projetos/feice/",
     "cover": "assets/img/projetos/feice.webp",
@@ -1089,6 +1089,10 @@
       {
         "value": 6,
         "label": "eixos temáticos, cada um com abertura própria"
+      },
+      {
+        "value": 130,
+        "label": "autores diferentes assinam os 26 trabalhos"
       },
       {
         "value": 3,

@@ -185,6 +185,12 @@
 .route__nums:has(> div:nth-child(4)) { grid-template-columns: repeat(2, 1fr); row-gap: 14px; }
 /* números: um cartão que sobra sozinho na última linha ocupa a largura toda */
 @media (min-width: 760px) { .p-stats--big li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; } }
+/* cinco números: três em cima e os dois últimos dividindo a segunda linha */
+@media (min-width: 760px) {
+  .p-stats--big:has(> li:nth-child(5):last-child) { grid-template-columns: repeat(6, 1fr); }
+  .p-stats--big:has(> li:nth-child(5):last-child) > li { grid-column: span 2; }
+  .p-stats--big:has(> li:nth-child(5):last-child) > li:nth-child(n + 4) { grid-column: span 3; }
+}
 
 /* Colmeia de fotos (ESF): hexágonos de topo plano encaixados; colunas pares descem meia altura */
 .hive { --w: clamp(150px, 17vw, 250px); --hg: 10px; display: grid; grid-template-columns: repeat(5, calc(var(--w) * 0.75 + var(--hg))); grid-auto-rows: calc(var(--w) * 0.866 + var(--hg));
