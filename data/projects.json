@@ -494,7 +494,7 @@
     "places": [
       "Estância"
     ],
-    "summary": "A I Feira da Indústria e Integração Científica de Estância reuniu estudantes, professores, pesquisadores e empresas do sul sergipano no IFS Campus Estância, em 9 e 10 de junho de 2026, com o tema “Conectando a indústria, a ciência e a inovação”. A Quarks foi correalizadora do evento: criou a identidade visual, o site e as redes sociais, transmitiu os dois dias ao vivo, patrocinou a premiação em dinheiro do Ideathon CicloInova, entregou 20 kits científicos aos destaques da Feira de Ciências e diagramou os anais. O fomento veio da Chamada CNPq/FNDCT/MCTI/MEC/CAPES nº 37/2024.",
+    "summary": "A I Feira da Indústria e Integração Científica de Estância reuniu estudantes, professores, pesquisadores e empresas do sul sergipano no IFS Campus Estância, em 9 e 10 de junho de 2026, com o tema “Conectando a indústria, a ciência e a inovação”. O Quarks foi correalizador do evento: criou a identidade visual, o site e as redes sociais, transmitiu os dois dias ao vivo, patrocinou a premiação em dinheiro do Ideathon CicloInova, entregou 20 kits científicos aos destaques da Feira de Ciências e diagramou os anais. O fomento veio da Chamada CNPq/FNDCT/MCTI/MEC/CAPES nº 37/2024.",
     "stats": [
       {
         "value": 15.8,
@@ -515,7 +515,7 @@
         "prefix": "R$ ",
         "value": 4.5,
         "suffix": " mil",
-        "label": "em prêmios do Ideathon, patrocinados pela Quarks"
+        "label": "em prêmios do Ideathon, patrocinados pelo Quarks"
       },
       {
         "value": 20,
@@ -645,7 +645,7 @@
       "Gestão do Instagram, do Facebook e do YouTube @fiicest",
       "Pôsteres, convites, camiseta, certificados e jingle",
       "Transmissão ao vivo dos dois dias, com vídeos editados e Shorts",
-      "Premiação em dinheiro do Ideathon, patrocinada pela Quarks",
+      "Premiação em dinheiro do Ideathon, patrocinada pelo Quarks",
       "20 kits científicos em cinco modelos, com cartilhas exclusivas",
       "Diagramação dos anais em LaTeX, com os 24 trabalhos aprovados"
     ],
@@ -731,7 +731,7 @@
       },
       {
         "file": "assets/img/projetos/fiicest/crachas.webp",
-        "caption": "Crachás na identidade visual criada pela Quarks",
+        "caption": "Crachás na identidade visual criada pelo Quarks",
         "tag": "bastidores",
         "w": 1200,
         "h": 800
@@ -760,7 +760,7 @@
       },
       {
         "file": "assets/img/projetos/fiicest/kits-01.webp",
-        "caption": "Kits montados pela equipe da Quarks antes do evento",
+        "caption": "Kits montados pela equipe do Quarks antes do evento",
         "tag": "bastidores",
         "w": 900,
         "h": 1200
@@ -890,7 +890,7 @@
       },
       {
         "file": "assets/img/projetos/fiicest/kits-05.webp",
-        "caption": "Sacolas kraft com o selo da Quarks e adesivos da FIICEST",
+        "caption": "Sacolas kraft com o selo do Quarks e adesivos da FIICEST",
         "tag": "bastidores",
         "w": 1200,
         "h": 900,
@@ -942,7 +942,7 @@
       "15.806 contas alcançadas, 87,5% fora da base de seguidores",
       "14 horas de transmissão ao vivo no YouTube",
       "Ideathon CicloInova: 162 estudantes em 31 equipes diante da indústria",
-      "8 equipes premiadas com R$ 4.500, patrocínio da Quarks",
+      "8 equipes premiadas com R$ 4.500, patrocínio do Quarks",
       "Gerador de manivela: o giro vira luz",
       "Lâmpada de água salgada: química que acende",
       "Laboratório magnético: ímãs que flutuam",
@@ -1052,6 +1052,695 @@
         "title": "“A importância de errar”",
         "cover": "assets/img/projetos/fiicest/videos/_nx0uOfLDsc.webp"
       }
+    ]
+  },
+  {
+    "slug": "feice",
+    "title": "V FEICE",
+    "subtitle": "Feira de Integração Científica do Campus Estância",
+    "edition": "5ª edição · 2025",
+    "year": "2025",
+    "with": "IFS Campus Estância",
+    "url": "projetos/feice/",
+    "cover": "assets/img/projetos/feice.webp",
+    "keywords": [
+      "Anais com ISBN",
+      "Diagramação em LaTeX",
+      "Produção editorial"
+    ],
+    "tags": [
+      "Capa e contracapa",
+      "Ficha catalográfica",
+      "Livro eletrônico"
+    ],
+    "places": [
+      "Estância"
+    ],
+    "summary": "A V Feira de Integração Científica do Campus Estância reuniu, de 17 a 19 de novembro de 2025, 33 trabalhos e 10 competições no IFS Campus Estância. O Quarks foi o editor dos anais: diagramou em LaTeX os 26 resumos publicados, criou a capa, a contracapa e as aberturas dos seis eixos, e registrou o ISBN, o código de barras e a ficha catalográfica da obra, publicada como livro eletrônico.",
+    "stats": [
+      {
+        "value": 152,
+        "label": "páginas diagramadas em LaTeX"
+      },
+      {
+        "value": 26,
+        "label": "trabalhos editados, com autores, filiações e palavras-chave"
+      },
+      {
+        "value": 6,
+        "label": "eixos temáticos, cada um com abertura própria"
+      },
+      {
+        "value": 3,
+        "label": "registros oficiais: ISBN, código de barras e ficha catalográfica"
+      }
+    ],
+    "eventStats": [
+      {
+        "value": 33,
+        "label": "trabalhos apresentados em bancadas, salas temáticas e palco"
+      },
+      {
+        "value": 10,
+        "label": "competições, do futebol de robôs ao lançamento de foguetes"
+      },
+      {
+        "value": 62,
+        "label": "equipes no lançamento de foguetes"
+      },
+      {
+        "value": 213,
+        "label": "participantes no lançamento de foguetes"
+      },
+      {
+        "value": 21,
+        "label": "avaliadores dos trabalhos"
+      },
+      {
+        "prefix": "~",
+        "value": 40,
+        "label": "pessoas na organização, em seis meses de planejamento"
+      }
+    ],
+    "journey": [
+      {
+        "title": "Proposta",
+        "text": "Em 30 de maio de 2026, o Quarks apresentou à coordenação da FEICE o orçamento para diagramação em LaTeX, capa e registros oficiais."
+      },
+      {
+        "title": "Contrato",
+        "text": "Em 24 de julho, o contrato nº 019/2026 definiu uma obra só digital, sem impressão, com ISBN, código de barras e ficha catalográfica."
+      },
+      {
+        "title": "Diagramação em LaTeX",
+        "text": "Os 26 resumos ganharam o mesmo padrão acadêmico: título, autores, filiações, resumo, palavras-chave, figuras e referências."
+      },
+      {
+        "title": "Seis eixos",
+        "text": "Os trabalhos foram organizados por área, com abertura colorida para cada eixo e sumário com links para cada resumo."
+      },
+      {
+        "title": "Capa e contracapa",
+        "text": "A arte da capa usa a marca da V FEICE, com a molécula que vira lâmpada sobre as mãos erguidas dos estudantes."
+      },
+      {
+        "title": "Registros",
+        "text": "ISBN 978-65-84002-03-6, código de barras e ficha catalográfica da Câmara Brasileira do Livro, CDD 370.6."
+      },
+      {
+        "title": "Publicação",
+        "text": "Os anais saem pelo selo do Clube de Ciências Quarks como livro eletrônico, o terceiro volume dos Anais da FEICE."
+      }
+    ],
+    "credits": [
+      {
+        "role": "Realização",
+        "name": "IFS Campus Estância",
+        "detail": "Comissão organizadora coordenada pela professora Lorena de Oliveira Souza Campello",
+        "logo": "assets/img/parceiros/ifs-estancia.webp"
+      }
+    ],
+    "quarksRole": {
+      "role": "Produção editorial",
+      "detail": "Diagramação, capa e registros dos anais"
+    },
+    "delivered": [
+      "Diagramação dos anais em LaTeX, no padrão acadêmico",
+      "Capa, contracapa e aberturas dos seis eixos temáticos",
+      "Sumário navegável e marcadores para os 26 trabalhos",
+      "Registro de ISBN e arquivo do código de barras",
+      "Ficha catalográfica emitida pela Câmara Brasileira do Livro",
+      "Publicação digital pelo selo do Clube de Ciências Quarks"
+    ],
+    "toc": [
+      {
+        "id": "exatas",
+        "label": "Ciências Exatas, da Terra e Tecnologia",
+        "page": 10,
+        "works": [
+          {
+            "title": "Apresentações de truques matemáticos como ferramentas de introdução à disciplina e engajamento de estudantes do Partiu IF",
+            "page": 11,
+            "file": "documents/anais/trabalhos/apresentacoes-de-truques-matematicos-como-ferramentas-de-int.pdf",
+            "name": "Apresentações de truques matemáticos como ferramentas de introdução à disciplina e engajamento de estudantes do Partiu IF · Anais da V FEICE.pdf",
+            "pages": 5
+          },
+          {
+            "title": "Automação residencial de baixo custo com Arduino: integração entre eletrônica e instalações elétricas",
+            "page": 16,
+            "file": "documents/anais/trabalhos/automacao-residencial-de-baixo-custo-com-arduino-integracao.pdf",
+            "name": "Automação residencial de baixo custo com Arduino · Anais da V FEICE.pdf",
+            "pages": 4
+          },
+          {
+            "title": "Desenvolvimento de kits de robótica de baixo custo para escolas públicas: uma abordagem baseada na cultura maker",
+            "page": 20,
+            "file": "documents/anais/trabalhos/desenvolvimento-de-kits-de-robotica-de-baixo-custo-para-esco.pdf",
+            "name": "Desenvolvimento de kits de robótica de baixo custo para escolas públicas · Anais da V FEICE.pdf",
+            "pages": 4
+          },
+          {
+            "title": "Do maker à pesquisa avançada: robótica de manipuladores para o desenvolvimento educacional e tecnológico de Sergipe",
+            "page": 24,
+            "file": "documents/anais/trabalhos/do-maker-a-pesquisa-avancada-robotica-de-manipuladores-para.pdf",
+            "name": "Do maker à pesquisa avançada · Anais da V FEICE.pdf",
+            "pages": 6
+          },
+          {
+            "title": "Futebol de robôs: popularizando a ciência por meio da robótica e do esporte",
+            "page": 30,
+            "file": "documents/anais/trabalhos/futebol-de-robos-popularizando-a-ciencia-por-meio-da-robotic.pdf",
+            "name": "Futebol de robôs · Anais da V FEICE.pdf",
+            "pages": 4
+          },
+          {
+            "title": "Perícia forense: integrando a química e a biologia em experimentos lúdicos para o ensino médio",
+            "page": 34,
+            "file": "documents/anais/trabalhos/pericia-forense-integrando-a-quimica-e-a-biologia-em-experim.pdf",
+            "name": "Perícia forense · Anais da V FEICE.pdf",
+            "pages": 8
+          },
+          {
+            "title": "Uma viagem pela quântica",
+            "page": 42,
+            "file": "documents/anais/trabalhos/uma-viagem-pela-quantica.pdf",
+            "name": "Uma viagem pela quântica · Anais da V FEICE.pdf",
+            "pages": 4
+          }
+        ]
+      },
+      {
+        "id": "civil",
+        "label": "Engenharia Civil e Edificações",
+        "page": 46,
+        "works": [
+          {
+            "title": "Análise comparativa das propriedades de tijolos de solo-cimento prensados e amostras de laboratório",
+            "page": 47,
+            "file": "documents/anais/trabalhos/analise-comparativa-das-propriedades-de-tijolos-de-solo-cime.pdf",
+            "name": "Análise comparativa das propriedades de tijolos de solo-cimento prensados e amostras de laboratório · Anais da V FEICE.pdf",
+            "pages": 5
+          },
+          {
+            "title": "Atuação do grupo ArqConst no projeto integrador (2025)",
+            "page": 52,
+            "file": "documents/anais/trabalhos/atuacao-do-grupo-arqconst-no-projeto-integrador-2025.pdf",
+            "name": "Atuação do grupo ArqConst no projeto integrador (2025) · Anais da V FEICE.pdf",
+            "pages": 5
+          },
+          {
+            "title": "Atuação do grupo Ecos no projeto integrador do curso técnico integrado em Edificações",
+            "page": 57,
+            "file": "documents/anais/trabalhos/atuacao-do-grupo-ecos-no-projeto-integrador-do-curso-tecnico.pdf",
+            "name": "Atuação do grupo Ecos no projeto integrador do curso técnico integrado em Edificações · Anais da V FEICE.pdf",
+            "pages": 5
+          },
+          {
+            "title": "Experiência prática em projetos de edificações: a empresa fictícia Quartzo no projeto integrador do 3º ano",
+            "page": 62,
+            "file": "documents/anais/trabalhos/experiencia-pratica-em-projetos-de-edificacoes-a-empresa-fic.pdf",
+            "name": "Experiência prática em projetos de edificações · Anais da V FEICE.pdf",
+            "pages": 7
+          }
+        ]
+      },
+      {
+        "id": "jogos",
+        "label": "Jogos Digitais e Mídias Interativas",
+        "page": 69,
+        "works": [
+          {
+            "title": "Lior Sombrelio: protótipo de jogo 2D em pixel art e trilha sonora original na iniciação científica",
+            "page": 70,
+            "file": "documents/anais/trabalhos/lior-sombrelio-prototipo-de-jogo-2d-em-pixel-art-e-trilha-so.pdf",
+            "name": "Lior Sombrelio · Anais da V FEICE.pdf",
+            "pages": 5
+          },
+          {
+            "title": "Protótipo do jogo digital Tower of Time",
+            "page": 75,
+            "file": "documents/anais/trabalhos/prototipo-do-jogo-digital-tower-of-time.pdf",
+            "name": "Protótipo do jogo digital Tower of Time · Anais da V FEICE.pdf",
+            "pages": 5
+          },
+          {
+            "title": "Recriação de brinquedos ópticos com materiais reciclados: uma abordagem sustentável para o ensino da animação gráfica",
+            "page": 80,
+            "file": "documents/anais/trabalhos/recriacao-de-brinquedos-opticos-com-materiais-reciclados-uma.pdf",
+            "name": "Recriação de brinquedos ópticos com materiais reciclados · Anais da V FEICE.pdf",
+            "pages": 4
+          }
+        ]
+      },
+      {
+        "id": "humanas",
+        "label": "Ciências Humanas",
+        "page": 84,
+        "works": [
+          {
+            "title": "Florescer: o resgate da mulher empreendedora",
+            "page": 85,
+            "file": "documents/anais/trabalhos/florescer-o-resgate-da-mulher-empreendedora.pdf",
+            "name": "Florescer · Anais da V FEICE.pdf",
+            "pages": 5
+          },
+          {
+            "title": "História em canção: o Brasil dos anos 1960 em melodia e crítica",
+            "page": 90,
+            "file": "documents/anais/trabalhos/historia-em-cancao-o-brasil-dos-anos-1960-em-melodia-e-criti.pdf",
+            "name": "História em canção · Anais da V FEICE.pdf",
+            "pages": 5
+          },
+          {
+            "title": "Laboratório de História: o Código de Hamurabi e a construção social da Mesopotâmia",
+            "page": 95,
+            "file": "documents/anais/trabalhos/laboratorio-de-historia-o-codigo-de-hamurabi-e-a-construcao.pdf",
+            "name": "Laboratório de História · Anais da V FEICE.pdf",
+            "pages": 5
+          },
+          {
+            "title": "O lúdico em sala de aula: três anos de produção de jogos físicos para o ensino de História",
+            "page": 100,
+            "file": "documents/anais/trabalhos/o-ludico-em-sala-de-aula-tres-anos-de-producao-de-jogos-fisi.pdf",
+            "name": "O lúdico em sala de aula · Anais da V FEICE.pdf",
+            "pages": 5
+          },
+          {
+            "title": "Sala Museu do LabHist: cultura material, memória e interatividade na V FEICE",
+            "page": 105,
+            "file": "documents/anais/trabalhos/sala-museu-do-labhist-cultura-material-memoria-e-interativid.pdf",
+            "name": "Sala Museu do LabHist · Anais da V FEICE.pdf",
+            "pages": 5
+          },
+          {
+            "title": "Trilha fluvial Caminhos das Águas: educação ambiental integradora no estuário do Rio Fundo, Estância",
+            "page": 110,
+            "file": "documents/anais/trabalhos/trilha-fluvial-caminhos-das-aguas-educacao-ambiental-integra.pdf",
+            "name": "Trilha fluvial Caminhos das Águas · Anais da V FEICE.pdf",
+            "pages": 5
+          }
+        ]
+      },
+      {
+        "id": "letras",
+        "label": "Linguística, Letras e Artes",
+        "page": 115,
+        "works": [
+          {
+            "title": "Cianotipia botânica no IFS Campus Estância: uma experiência educativa, artística e estética",
+            "page": 116,
+            "file": "documents/anais/trabalhos/cianotipia-botanica-no-ifs-campus-estancia-uma-experiencia-e.pdf",
+            "name": "Cianotipia botânica no IFS Campus Estância · Anais da V FEICE.pdf",
+            "pages": 7
+          },
+          {
+            "title": "Criação de tintas aquarelas líquidas com pigmentos botânicos naturais",
+            "page": 123,
+            "file": "documents/anais/trabalhos/criacao-de-tintas-aquarelas-liquidas-com-pigmentos-botanicos.pdf",
+            "name": "Criação de tintas aquarelas líquidas com pigmentos botânicos naturais · Anais da V FEICE.pdf",
+            "pages": 5
+          },
+          {
+            "title": "Diversidade em foco: práticas interdisciplinares na disciplina de Inglês para uma cultura de respeito",
+            "page": 128,
+            "file": "documents/anais/trabalhos/diversidade-em-foco-praticas-interdisciplinares-na-disciplin.pdf",
+            "name": "Diversidade em foco · Anais da V FEICE.pdf",
+            "pages": 5
+          },
+          {
+            "title": "O poeta é um fingidor? Poemas sentimentais que recusam a ficção",
+            "page": 133,
+            "file": "documents/anais/trabalhos/o-poeta-e-um-fingidor-poemas-sentimentais-que-recusam-a-ficc.pdf",
+            "name": "O poeta é um fingidor · Anais da V FEICE.pdf",
+            "pages": 7
+          }
+        ]
+      },
+      {
+        "id": "sustentabilidade",
+        "label": "Sustentabilidade e Extensão Comunitária",
+        "page": 140,
+        "works": [
+          {
+            "title": "Ecofashion 2.0: moda em forma de sustentabilidade",
+            "page": 141,
+            "file": "documents/anais/trabalhos/ecofashion-2-0-moda-em-forma-de-sustentabilidade.pdf",
+            "name": "Ecofashion 2.0 · Anais da V FEICE.pdf",
+            "pages": 6
+          },
+          {
+            "title": "Espaço de vivência agroecológica",
+            "page": 147,
+            "file": "documents/anais/trabalhos/espaco-de-vivencia-agroecologica.pdf",
+            "name": "Espaço de vivência agroecológica · Anais da V FEICE.pdf",
+            "pages": 5
+          }
+        ]
+      }
+    ],
+    "photos": [
+      {
+        "file": "assets/img/projetos/feice/pagina-001.webp",
+        "caption": "Capa dos anais, com a marca da V FEICE",
+        "tag": "abertura",
+        "w": 800,
+        "h": 1131,
+        "page": 1,
+        "size": "big"
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-002.webp",
+        "caption": "Folha de rosto: organização e realização",
+        "tag": "abertura",
+        "w": 800,
+        "h": 1131,
+        "page": 2
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-003.webp",
+        "caption": "Ficha catalográfica da Câmara Brasileira do Livro, com o ISBN",
+        "tag": "abertura",
+        "w": 800,
+        "h": 1131,
+        "page": 3
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-004.webp",
+        "caption": "Ficha técnica: comissões, avaliadores e diagramação",
+        "tag": "abertura",
+        "w": 800,
+        "h": 1131,
+        "page": 4
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-010.webp",
+        "caption": "Abertura do eixo Ciências Exatas, da Terra e Tecnologia",
+        "tag": "eixos",
+        "w": 800,
+        "h": 1131,
+        "page": 10
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-011.webp",
+        "caption": "Apresentações de truques matemáticos como ferramentas de introdução à disciplina e engajamento de estudantes do Partiu IF",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 11
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-016.webp",
+        "caption": "Automação residencial de baixo custo com Arduino: integração entre eletrônica e instalações elétricas",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 16
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-020.webp",
+        "caption": "Desenvolvimento de kits de robótica de baixo custo para escolas públicas: uma abordagem baseada na cultura maker",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 20
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-024.webp",
+        "caption": "Do maker à pesquisa avançada: robótica de manipuladores para o desenvolvimento educacional e tecnológico de Sergipe",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 24
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-030.webp",
+        "caption": "Futebol de robôs: popularizando a ciência por meio da robótica e do esporte",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 30
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-034.webp",
+        "caption": "Perícia forense: integrando a química e a biologia em experimentos lúdicos para o ensino médio",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 34
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-042.webp",
+        "caption": "Uma viagem pela quântica",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 42
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-046.webp",
+        "caption": "Abertura do eixo Engenharia Civil e Edificações",
+        "tag": "eixos",
+        "w": 800,
+        "h": 1131,
+        "page": 46
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-047.webp",
+        "caption": "Análise comparativa das propriedades de tijolos de solo-cimento prensados e amostras de laboratório",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 47
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-052.webp",
+        "caption": "Atuação do grupo ArqConst no projeto integrador (2025)",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 52
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-057.webp",
+        "caption": "Atuação do grupo Ecos no projeto integrador do curso técnico integrado em Edificações",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 57
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-062.webp",
+        "caption": "Experiência prática em projetos de edificações: a empresa fictícia Quartzo no projeto integrador do 3º ano",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 62
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-069.webp",
+        "caption": "Abertura do eixo Jogos Digitais e Mídias Interativas",
+        "tag": "eixos",
+        "w": 800,
+        "h": 1131,
+        "page": 69
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-070.webp",
+        "caption": "Lior Sombrelio: protótipo de jogo 2D em pixel art e trilha sonora original na iniciação científica",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 70
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-075.webp",
+        "caption": "Protótipo do jogo digital Tower of Time",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 75
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-080.webp",
+        "caption": "Recriação de brinquedos ópticos com materiais reciclados: uma abordagem sustentável para o ensino da animação gráfica",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 80
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-084.webp",
+        "caption": "Abertura do eixo Ciências Humanas",
+        "tag": "eixos",
+        "w": 800,
+        "h": 1131,
+        "page": 84
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-085.webp",
+        "caption": "Florescer: o resgate da mulher empreendedora",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 85
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-090.webp",
+        "caption": "História em canção: o Brasil dos anos 1960 em melodia e crítica",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 90
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-095.webp",
+        "caption": "Laboratório de História: o Código de Hamurabi e a construção social da Mesopotâmia",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 95
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-100.webp",
+        "caption": "O lúdico em sala de aula: três anos de produção de jogos físicos para o ensino de História",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 100
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-105.webp",
+        "caption": "Sala Museu do LabHist: cultura material, memória e interatividade na V FEICE",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 105
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-110.webp",
+        "caption": "Trilha fluvial Caminhos das Águas: educação ambiental integradora no estuário do Rio Fundo, Estância",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 110
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-115.webp",
+        "caption": "Abertura do eixo Linguística, Letras e Artes",
+        "tag": "eixos",
+        "w": 800,
+        "h": 1131,
+        "page": 115
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-116.webp",
+        "caption": "Cianotipia botânica no IFS Campus Estância: uma experiência educativa, artística e estética",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 116
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-123.webp",
+        "caption": "Criação de tintas aquarelas líquidas com pigmentos botânicos naturais",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 123
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-128.webp",
+        "caption": "Diversidade em foco: práticas interdisciplinares na disciplina de Inglês para uma cultura de respeito",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 128
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-133.webp",
+        "caption": "O poeta é um fingidor? Poemas sentimentais que recusam a ficção",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 133
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-140.webp",
+        "caption": "Abertura do eixo Sustentabilidade e Extensão Comunitária",
+        "tag": "eixos",
+        "w": 800,
+        "h": 1131,
+        "page": 140
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-141.webp",
+        "caption": "Ecofashion 2.0: moda em forma de sustentabilidade",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 141
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-147.webp",
+        "caption": "Espaço de vivência agroecológica",
+        "tag": "trabalhos",
+        "w": 800,
+        "h": 1131,
+        "page": 147
+      },
+      {
+        "file": "assets/img/projetos/feice/pagina-152.webp",
+        "caption": "Contracapa, com as marcas da V FEICE e do IFS",
+        "tag": "abertura",
+        "w": 800,
+        "h": 1131,
+        "page": 152
+      }
+    ],
+    "albumTags": [
+      {
+        "id": "abertura",
+        "label": "Capa e páginas iniciais"
+      },
+      {
+        "id": "eixos",
+        "label": "Aberturas dos eixos"
+      },
+      {
+        "id": "trabalhos",
+        "label": "Primeira página de cada trabalho"
+      }
+    ],
+    "report": {
+      "file": "documents/anais/ANAIS_V_FEICE_2025.pdf",
+      "cover": "assets/img/capas/anais-v-feice.webp"
+    },
+    "links": [
+      {
+        "label": "Site oficial da FEICE",
+        "value": "IFS Campus Estância",
+        "href": "https://ifscampusestancia.wixsite.com/feice"
+      },
+      {
+        "label": "Anais no site da FEICE",
+        "value": "2025",
+        "href": "https://ifscampusestancia.wixsite.com/feice/c%C3%B3pia-trabalhos-aprovados-2026"
+      },
+      {
+        "label": "Instagram da feira",
+        "value": "@feice.ifs.estancia",
+        "href": "https://www.instagram.com/feice.ifs.estancia/"
+      }
+    ],
+    "scene": "projetos/feice/scene.js",
+    "stageLength": "700%",
+    "stageLines": [
+      "26 trabalhos, 26 perguntas que viraram pesquisa",
+      "Integrando conhecimentos: a molécula da V FEICE",
+      "Seis eixos, do foguete à poesia",
+      "152 páginas diagramadas em LaTeX pelo Quarks",
+      "ISBN 978-65-84002-03-6 e ficha catalográfica",
+      "Uma obra publicada, aberta a quem quiser ler"
     ]
   }
 ]
