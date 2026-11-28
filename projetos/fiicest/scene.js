@@ -1,6 +1,6 @@
 /* Cena do capítulo "FIICEST": as bolhas da marca do evento ganham vida.
    Gotas verde-limão com a sombra vermelha deslocada (a assinatura visual da FIICEST)
-   se fundem e se separam como líquido e, a cada trecho da rolagem, viram uma entrega da Quarks:
+   se fundem e se separam como líquido e, a cada trecho da rolagem, viram uma entrega do Quarks:
    gotas soltas → marca → paleta → alcance nas redes → telão de LED ao vivo →
    Ideathon (indústria + ciência) → prêmios → cinco kits científicos → anais → marca de novo.
    O cursor também é uma gota: ao passar perto, ela "gruda" nas formas.

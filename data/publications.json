@@ -16,6 +16,7 @@
     { "volume": "único", "title": "Guia prático para experimentos didáticos: obra completa", "file": "documents/didatic/CAPA_Guia_Pratico _para_Exeperimentos_Didaticos.pdf", "cover": "assets/img/capas/guia-pratico-obra-completa.webp", "isbn": "978-65-84002-01-2" }
   ],
   "others": [
-    { "title": "Ciência mão na massa", "subtitle": "Desafios e soluções para um futuro sustentável", "file": null, "cover": null, "isbn": "978-65-84002-02-9" }
+    { "title": "Ciência mão na massa", "subtitle": "Desafios e soluções para um futuro sustentável", "file": null, "cover": null, "isbn": "978-65-84002-02-9" },
+    { "title": "Anais da V FEICE", "subtitle": "Feira de Integração Científica do Campus Estância", "file": "documents/anais/ANAIS_V_FEICE_2025.pdf", "cover": "assets/img/capas/anais-v-feice.webp", "isbn": "978-65-84002-03-6" }
   ]
 }

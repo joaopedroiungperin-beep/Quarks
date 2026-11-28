@@ -144,6 +144,7 @@ if (document.documentElement.classList.contains('from-wormhole')) {
   fill('photos', (el) => el.append(...gallery(p.photos || [])));
   fill('pieces', (el) => el.append(...gallery(p.pieces || [])));
   fill('album', (el) => renderAlbum(el, p.photos || [], p.albumTags || []));
+  fill('toc', (el) => renderToc(el, p.toc || [], p.report ? asset(p.report.file) : ''));
   fill('player', (el) => renderPlayer(el, p.videos || []));
   fill('shorts', (el) => el.append(...(p.shorts || []).map((v) => {
     const li = h('li', { class: 'short', 'data-reveal': '' });
@@ -338,6 +339,37 @@ function renderAlbum(el, photos, tags) {
     h('ul', { class: 'album__grid' }, ...cells), dlg);
 }
 
+/* Sumário: filtro por eixo; cada trabalho baixa um PDF só dele (capa, páginas iniciais, abertura do
+   eixo, o trabalho e a contracapa), já com o nome do trabalho; a obra completa fica no fim da página */
+const BOOK_OFFSET = 9; // a página 1 impressa é a 10ª do arquivo
+function renderToc(el, eixos, pdf) {
+  if (!eixos.length) return;
+  const rows = eixos.flatMap((e) => e.works.map((w) => ({ e, ...w })));
+  const items = rows.map((r, i) => h('li', { class: 'toc__item', style: `--eixo: var(--eixo-${r.e.id}); view-transition-name: toc${i}` },
+    h('a', { href: asset(r.file), download: r.name, 'aria-label': t('Baixar o trabalho {title} (PDF)', { title: r.title }) },
+      h('span', { class: 'toc__dot', 'aria-hidden': 'true' }),
+      h('span', { class: 'toc__text' }, h('span', { class: 'toc__eixo mono' }, t(r.e.label)), h('strong', { 'data-i18n-skip': '' }, r.title)),
+      h('span', { class: 'toc__page mono' }, h('span', {}, `p. ${r.page - BOOK_OFFSET}`), h('span', { class: 'toc__get' }, t('↓ PDF'))))));
+  const chips = [{ id: '', label: t('Todos') }, ...eixos.map((e) => ({ ...e, label: t(e.label) }))].map((g) => {
+    const n = g.id ? g.works.length : rows.length;
+    const c = h('button', { class: 'album__chip', type: 'button', 'aria-pressed': String(!g.id), 'data-i18n': '', style: g.id ? `--eixo: var(--eixo-${g.id})` : null },
+      g.id ? h('span', { class: 'toc__dot', 'aria-hidden': 'true' }) : null, g.label, h('span', { class: 'mono' }, String(n)));
+    c.addEventListener('click', () => {
+      const apply = () => {
+        items.forEach((li, i) => { li.hidden = !!g.id && rows[i].e.id !== g.id; });
+        chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+      };
+      if (document.startViewTransition && !reducedMotion) document.startViewTransition(apply);
+      else apply();
+    });
+    return c;
+  });
+  el.append(h('div', { class: 'album__filters', role: 'group', 'aria-label': t('Filtrar por eixo') }, ...chips),
+    h('ol', { class: 'toc__list' }, ...items),
+    ...(pdf ? [h('p', { class: 'toc__full' }, t('Cada trabalho baixa em um PDF próprio, com a capa, a ficha catalográfica e a abertura do eixo.'), ' ',
+      h('a', { href: pdf, target: '_blank', rel: 'noopener' }, t('Ler os anais completos ↗')))] : []));
+}
+
 async function mountScene(p) {
   const el = $('#sceneMount');
   if (!el || !p.scene) return;
@@ -354,7 +386,11 @@ async function mountScene(p) {
     scene.update(prog);
     num.textContent = String(Math.round(prog * 100)).padStart(2, '0');
     const li = Math.min(lines.length - 1, Math.floor(prog * lines.length));
-    if (lineEl.dataset.i !== String(li)) { lineEl.dataset.i = li; lineEl.textContent = lines[li]; }
+    if (lineEl.dataset.i !== String(li)) {
+      lineEl.dataset.i = li;
+      // um ISBN na frase ganha destaque (cores da marca do projeto)
+      lineEl.replaceChildren(...lines[li].split(/(ISBN\s[\d-]{13,})/).map((s, k) => (k % 2 ? h('span', { class: 'stage__isbn' }, s) : s)));
+    }
   };
   window.addEventListener('resize', () => scene.resize?.());
   if (!hasGSAP() || reducedMotion) { set(0.6); return; }

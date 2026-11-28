@@ -153,6 +153,7 @@
 /* registros */
 .p-links { display: flex; flex-wrap: wrap; gap: 10px; }
 .p-links .btn { gap: 6px; }
+.delivered + .p-links { margin-top: clamp(28px, 3.5vw, 44px); }
 .gallery { columns: 3 260px; column-gap: 14px; }
 .gallery__item { break-inside: avoid; margin-bottom: 14px; }
 .gallery__item a { display: block; text-decoration: none; color: inherit; }
@@ -330,3 +331,80 @@ button:hover > .vplay { scale: 1.08; border-radius: 44% 56% 52% 48% / 52% 46% 54
   .lightbox img { animation: none; }
   ::view-transition-group(*) { animation: none; }
 }
+
+/* V FEICE: magenta, laranja e o azul-marinho da marca (clareado para lilás no fundo escuro) */
+body[data-project="feice"] {
+  --fe-magenta: #f0287f; --fe-orange: #ff7a1a; --fe-lilac: #b0b8ff;
+  --eixo-exatas: #f0287f; --eixo-civil: #ff7a1a; --eixo-jogos: #b0b8ff;
+  --eixo-humanas: #ffb347; --eixo-letras: #ff8ad0; --eixo-sustentabilidade: #6fe0b0;
+}
+body[data-project="feice"] .p-stats .stat__n { color: var(--fe-orange); text-shadow: 3px 3px 0 rgba(240, 40, 127, 0.5), 0 0 28px rgba(255, 122, 26, 0.25); }
+body[data-project="feice"] .p-stats--big li { border-color: rgba(176, 184, 255, 0.22) !important;
+  background: radial-gradient(120% 90% at 0% 0%, rgba(240, 40, 127, 0.1), transparent 60%), rgba(14, 22, 38, 0.6); }
+body[data-project="feice"] .p-stats--big li::after { background: radial-gradient(circle, rgba(176, 184, 255, 0.2), transparent 70%); }
+body[data-project="feice"] .journey__step::before { background: var(--fe-orange); box-shadow: 3px 3px 0 var(--fe-magenta), 0 0 16px rgba(255, 122, 26, 0.55); }
+body[data-project="feice"] .journey__n, body[data-project="feice"] .axes__day, body[data-project="feice"] .stage__progress { color: var(--fe-lilac); }
+body[data-project="feice"] .album, body[data-project="feice"] .toc { --accent: var(--fe-orange); --accent-2: var(--fe-magenta); }
+body[data-project="feice"] .p-report__doc img { box-shadow: 0 40px 100px -30px rgba(240, 40, 127, 0.45); }
+.p-hero__badge--feice { filter: drop-shadow(0 0 50px rgba(240, 40, 127, 0.22)); }
+@media (min-width: 760px) { body[data-project="feice"] .credits { grid-template-columns: repeat(2, minmax(0, 340px)); } }
+@media (min-width: 960px) and (max-width: 1179px) {
+  body[data-project="feice"] .journey { grid-template-columns: repeat(4, 1fr); row-gap: 28px; }
+}
+@media (min-width: 1180px) {
+  body[data-project="feice"] .journey { grid-template-columns: repeat(7, 1fr); }
+  body[data-project="feice"] .journey__step { padding-right: 16px; }
+  body[data-project="feice"] .journey__step p { font-size: 0.9rem; }
+}
+/* seis números do evento: duas linhas de três */
+@media (min-width: 960px) {
+  body[data-project="feice"] .p-stats--event { grid-template-columns: repeat(3, 1fr); row-gap: 32px; }
+  body[data-project="feice"] .p-stats--event li:nth-child(3n + 1) { padding-left: 0; }
+  body[data-project="feice"] .p-stats--event li:nth-child(3n) { border-right: 0; }
+}
+
+/* páginas dos anais: células no formato A4, sem recorte */
+.album--pages .album__grid { grid-auto-rows: auto; }
+.album--pages .album__item { aspect-ratio: 800 / 1131; height: auto; background: #fff; }
+.album--pages .album__item img { object-fit: contain; filter: none; }
+@media (min-width: 760px) { .album--pages .album__grid { grid-template-columns: repeat(5, 1fr); } }
+@media (min-width: 1180px) { .album--pages .album__grid { grid-template-columns: repeat(6, 1fr); } }
+
+/* sumário interativo */
+.toc .album__chip { gap: 8px; }
+.toc .album__chip[aria-pressed="true"][style] { background: var(--eixo); }
+.toc .album__chip[aria-pressed="true"] .toc__dot { background: var(--c-void); box-shadow: none; }
+.toc__dot { width: 10px; height: 10px; flex: none; border-radius: 50%; background: var(--eixo, var(--fe-orange)); box-shadow: 0 0 12px color-mix(in srgb, var(--eixo, var(--fe-orange)) 55%, transparent); }
+.toc__list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--c-faint); }
+.toc__item { break-inside: avoid; }
+.toc__item[hidden] { display: none; }
+.toc__item a { display: grid; grid-template-columns: auto 1fr auto; gap: 16px; align-items: center; padding: 16px 4px; border-bottom: 1px solid var(--c-faint); color: var(--c-ink); text-decoration: none; transition: background 0.3s, padding 0.4s var(--ease-out); }
+.toc__text { display: grid; gap: 4px; min-width: 0; }
+.toc__text strong { font-weight: 500; line-height: 1.35; }
+.toc__eixo { font-size: 0.68rem; color: var(--eixo); }
+.toc__page { display: grid; justify-items: end; gap: 6px; font-size: 0.78rem; color: var(--c-muted); white-space: nowrap; }
+.toc__get { padding: 3px 8px; border: 1px solid color-mix(in srgb, var(--eixo) 45%, transparent); border-radius: 999px; color: var(--eixo); font-size: 0.68rem; transition: background 0.3s, color 0.3s; }
+.toc__item a:hover, .toc__item a:focus-visible { background: color-mix(in srgb, var(--eixo) 9%, transparent); padding-left: 14px; }
+.toc__item a:hover .toc__get, .toc__item a:focus-visible .toc__get { background: var(--eixo); color: var(--c-void); }
+.toc__full { margin-top: 18px; color: var(--c-muted); font-size: 0.92rem; }
+.toc__full a { color: var(--fe-orange); }
+/* duas colunas na ordem do sumário (desce a primeira, depois a segunda) */
+@media (min-width: 960px) { .toc__list { columns: 2; column-gap: 40px; } }
+@media (prefers-reduced-motion: reduce) { .toc__item a { transition: none; } }
+/* no celular os eixos correm numa linha que desliza, para a lista aparecer logo */
+@media (max-width: 759px) {
+  .toc .album__filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+  .toc .album__filters::-webkit-scrollbar { display: none; }
+  .toc .album__chip { flex: none; }
+}
+
+/* ISBN em destaque, com o degradê magenta → laranja da marca da V FEICE */
+.isbn { display: inline-flex; align-items: center; gap: 10px; margin: 18px 0 0; padding: 6px 14px 6px 6px; border: 1px solid transparent; border-radius: 999px;
+  background: linear-gradient(rgba(10, 15, 30, 0.88), rgba(10, 15, 30, 0.88)) padding-box, linear-gradient(90deg, var(--fe-magenta), var(--fe-orange), var(--fe-lilac)) border-box;
+  font-family: var(--f-mono); box-shadow: 0 0 32px -8px rgba(240, 40, 127, 0.45); }
+.isbn__k { padding: 3px 9px; border-radius: 999px; background: linear-gradient(90deg, var(--fe-magenta), var(--fe-orange)); color: #fff; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.1em; }
+.isbn__n { font-size: 0.95rem; letter-spacing: 0.05em; background: linear-gradient(90deg, #ff6aa8, var(--fe-orange)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.isbn--lg { margin: 16px 0 4px; }
+.isbn--lg .isbn__n { font-size: clamp(1rem, 0.9rem + 0.6vw, 1.3rem); }
+/* ISBN na frase da cena: mesmo degradê do selo */
+.stage__isbn { white-space: nowrap; background: linear-gradient(90deg, #ff4d9a, var(--fe-orange, var(--c-orange)), var(--fe-lilac, var(--c-cyan))); -webkit-background-clip: text; background-clip: text; color: transparent; }
