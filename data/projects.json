@@ -897,6 +897,10 @@
         "size": "wide"
       }
     ],
+    "report": {
+      "file": "projetos/FIICEST/RELATORIO_FIICEST.pdf",
+      "cover": "assets/img/capas/relatorio-fiicest.webp"
+    },
     "links": [
       {
         "label": "Canal no YouTube",

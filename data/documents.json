@@ -292,6 +292,17 @@
             "cover": "assets/img/capas/relatorio-osfic.webp"
           }
         ]
+      },
+      {
+        "title": "FIICEST: Feira da Indústria e Integração Científica de Estância",
+        "date": "Relatório técnico de execução · 22/11/2026",
+        "files": [
+          {
+            "label": "Relatório técnico",
+            "file": "projetos/FIICEST/RELATORIO_FIICEST.pdf",
+            "cover": "assets/img/capas/relatorio-fiicest.webp"
+          }
+        ]
       }
     ]
   }
