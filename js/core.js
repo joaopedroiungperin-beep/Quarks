@@ -195,23 +195,27 @@ export function initNav() {
     const setOpen = (open) => {
       toggle.setAttribute('aria-expanded', String(open));
       toggle.setAttribute('aria-label', open ? t('Fechar menu') : t('Abrir menu'));
-      menu.hidden = !open;
+      menu.classList.toggle('is-open', open);
+      menu.inert = !open;
       document.body.style.overflow = open ? 'hidden' : '';
       if (lenis) open ? lenis.stop() : lenis.start();
     };
-    toggle.addEventListener('click', () => setOpen(menu.hidden));
-    menu.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
-    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !menu.hidden) setOpen(false); });
+    const isOpen = () => menu.classList.contains('is-open');
+    $$('.menu__links a', menu).forEach((a, i) => a.style.setProperty('--i', i));
+    toggle.addEventListener('click', () => setOpen(!isOpen()));
+    menu.addEventListener('click', (e) => { if (e.target.closest('a, [data-menu-close]')) setOpen(false); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && isOpen()) { setOpen(false); toggle.focus(); } });
   }
 
-  // link ativo conforme a seção visível
-  const links = $$('.nav__links a');
-  const map = new Map(links.map((a) => [a.getAttribute('href').slice(1), a]));
+  // link ativo conforme a seção visível (na barra e no menu lateral)
+  const links = $$('.nav__links a, .menu__links a');
+  const map = new Map();
+  links.forEach((a) => { const id = a.getAttribute('href').slice(1); map.set(id, [...(map.get(id) || []), a]); });
   const io = new IntersectionObserver((entries) => {
     entries.forEach((en) => {
       if (!en.isIntersecting) return;
       links.forEach((l) => l.classList.remove('is-active'));
-      map.get(en.target.id)?.classList.add('is-active');
+      map.get(en.target.id)?.forEach((a) => a.classList.add('is-active'));
     });
   }, { rootMargin: '-45% 0px -50% 0px' });
   map.forEach((_, id) => { const s = document.getElementById(id); if (s) io.observe(s); });
@@ -239,4 +243,46 @@ export function drawer() {
     },
     close,
   };
+}
+
+/* ---------- Trilhos de deslizar (telas de toque) ----------
+   Abaixo de cada fileira com [data-rail]: contagem, barra de posição e "Deslize".
+   Na primeira vez que a fileira aparece, ela anda um pouco e volta: mostra o gesto sem texto longo. */
+export function initRails(root = document) {
+  $$('[data-rail]', root).forEach((rail) => {
+    if (rail.dataset.railReady) return;
+    rail.dataset.railReady = '1';
+    const num = h('span', { class: 'rail-hint__n' });
+    const hint = h('div', { class: 'rail-hint', 'aria-hidden': 'true', hidden: '' },
+      num, h('span', { class: 'rail-hint__bar' }, h('i')),
+      h('span', { class: 'rail-hint__go', html: `${t('Deslize')}<svg viewBox="0 0 24 12"><path d="M1 6h20M16 1l5 5-5 5"/></svg>` }));
+    if (rail.dataset.rail === 'top') rail.before(hint); else rail.after(hint);
+    let used = false, peeking = false;
+    const update = () => {
+      const max = rail.scrollWidth - rail.clientWidth;
+      hint.hidden = max < 8;
+      if (hint.hidden) return;
+      const n = [...rail.children].filter((c) => c.offsetWidth > 0).length;
+      const p = Math.min(1, Math.max(0, rail.scrollLeft / max));
+      num.textContent = `${Math.min(n, Math.round(p * (n - 1)) + 1)} / ${n}`;
+      hint.style.setProperty('--p', p.toFixed(3));
+      hint.style.setProperty('--w', Math.max(0.08, rail.clientWidth / rail.scrollWidth).toFixed(3));
+    };
+    rail.addEventListener('scroll', () => {
+      update();
+      if (!used && !peeking && rail.scrollLeft > 24) { used = true; hint.classList.add('is-used'); }
+    }, { passive: true });
+    new ResizeObserver(update).observe(rail);
+    if (reducedMotion) return;
+    new IntersectionObserver(([e], io) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      setTimeout(() => {
+        if (used || rail.scrollWidth - rail.clientWidth < 8) return;
+        peeking = true;
+        rail.scrollTo({ left: Math.min(96, rail.clientWidth * 0.28), behavior: 'smooth' });
+        setTimeout(() => { rail.scrollTo({ left: 0, behavior: 'smooth' }); setTimeout(() => { peeking = false; }, 600); }, 700);
+      }, 350);
+    }, { threshold: 0.6 }).observe(rail);
+  });
 }

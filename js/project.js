@@ -9,7 +9,7 @@
 */
 
 import * as THREE from '../vendor/three.module.min.js';
-import { $, $$, h, asset, loadJSON, initScroll, initNav, initReveals, hasGSAP, reducedMotion } from './core.js';
+import { $, $$, h, asset, loadJSON, initScroll, initNav, initReveals, initRails, hasGSAP, reducedMotion } from './core.js';
 import { createCosmos } from './cosmos.js';
 import { initI18n, t } from './i18n.js';
 
@@ -63,8 +63,7 @@ if (document.documentElement.classList.contains('from-wormhole')) {
   bind('stats').append(...stats(p.stats));
   fill('eventStats', (el) => el.append(...stats(p.eventStats || [])));
 
-  fill('journey', (el) => el.append(...p.journey.map((j, i) => h('li', { class: 'journey__step', 'data-reveal': '' },
-    h('span', { class: 'mono journey__n' }, String(i + 1).padStart(2, '0')),
+  fill('journey', (el) => el.append(...p.journey.map((j) => h('li', { class: 'journey__step', 'data-reveal': '' },
     h('h3', { class: 'h3' }, j.title), h('p', {}, j.text)))));
 
   fill('publications', (el) => el.append(...pubs.items.map((b) => {
@@ -112,7 +111,7 @@ if (document.documentElement.classList.contains('from-wormhole')) {
 
   fill('challenges', (el) => renderChallenges(el, p.challenges || []));
 
-  fill('schools', (el) => el.append(...(p.schools || []).map((s, i) => h('li', { class: 'route__stop glass', 'data-reveal': '' },
+  fill('schools', (el) => el.append(...(p.schools || []).map((s, i) => h('li', { class: 'route__stop', 'data-reveal': '' },
     h('p', { class: 'route__top mono' }, h('span', { class: 'route__n' }, String(i + 1).padStart(2, '0')), h('span', {}, s.period)),
     h('h3', { class: 'h3' }, s.name),
     h('p', { class: 'route__where' }, h('span', {}, s.city), ' · ', h('span', {}, s.network)),
@@ -125,7 +124,7 @@ if (document.documentElement.classList.contains('from-wormhole')) {
 
   fill('credits', (el) => el.append(
     ...(p.credits || []).map((c) => h('li', { class: 'credit', 'data-reveal': '' },
-      h('span', { class: 'credit__logo' }, h('img', { src: asset(c.logo), alt: t('Logo {name}', { name: c.name }), loading: 'lazy' })),
+      h('span', { class: c.color ? 'credit__logo credit__logo--color' : 'credit__logo' }, h('img', { src: asset(c.logo), alt: t('Logo {name}', { name: c.name }), loading: 'lazy' })),
       h('span', { class: 'credit__role mono' }, c.role),
       h('strong', {}, c.name),
       h('span', { class: 'credit__detail' }, c.detail))),
@@ -145,6 +144,26 @@ if (document.documentElement.classList.contains('from-wormhole')) {
   fill('pieces', (el) => el.append(...gallery(p.pieces || [])));
   fill('album', (el) => renderAlbum(el, p.photos || [], p.albumTags || []));
   fill('toc', (el) => renderToc(el, p.toc || [], p.report ? asset(p.report.file) : ''));
+
+  // antes × durante: duas barras por linha, na mesma escala, e a variação
+  fill('compare', (el) => {
+    const rows = p.compare || [];
+    const max = Math.max(...rows.map((r) => Math.max(r.before, r.after)));
+    const fmt = (v) => v.toLocaleString(document.documentElement.lang || 'pt-BR');
+    el.append(...rows.map((r) => h('li', { class: `cmp__row${r === rows[rows.length - 1] ? ' cmp__row--total' : ''}`, 'data-reveal': '' },
+      h('span', { class: 'cmp__label' }, r.label),
+      h('span', { class: 'cmp__bars' },
+        h('span', { class: 'cmp__bar cmp__bar--before', style: `--w:${(r.before / max).toFixed(3)}` }, h('span', { class: 'mono' }, fmt(r.before))),
+        h('span', { class: 'cmp__bar cmp__bar--after', style: `--w:${(r.after / max).toFixed(3)}` }, h('span', { class: 'mono' }, fmt(r.after)))),
+      h('span', { class: 'cmp__delta mono' }, `+${Math.round((r.after / r.before - 1) * 100)}%`))));
+    // as barras crescem junto com a rolagem: cada linha vai de zero ao valor enquanto sobe pela tela
+    if (hasGSAP() && !reducedMotion) {
+      $$('.cmp__row', el).forEach((row) => window.gsap.fromTo($$('.cmp__bar', row), { width: '0%' }, {
+        width: (i, b) => `${(parseFloat(b.style.getPropertyValue('--w')) * 85).toFixed(2)}%`, ease: 'none', stagger: 0.08,
+        scrollTrigger: { trigger: row, start: 'top 92%', end: 'top 52%', scrub: 0.6 },
+      }));
+    }
+  });
   fill('player', (el) => renderPlayer(el, p.videos || []));
   fill('shorts', (el) => el.append(...(p.shorts || []).map((v) => {
     const li = h('li', { class: 'short', 'data-reveal': '' });
@@ -177,6 +196,7 @@ if (document.documentElement.classList.contains('from-wormhole')) {
   ));
 
   initReveals();
+  initRails();
   await mountScene(p);
   if (hasGSAP()) { window.ScrollTrigger.sort(); window.ScrollTrigger.refresh(); }
 })().catch((e) => console.error(e));
@@ -191,7 +211,7 @@ function renderChallenges(el, list) {
   if (!list.length) return;
   const fmt = (v, d) => v.toLocaleString(document.documentElement.lang || 'pt-BR', { minimumFractionDigits: d, maximumFractionDigits: d });
   const tabs = h('div', { class: 'chal__tabs', role: 'tablist', 'aria-label': t('Desafios científicos') });
-  const panel = h('div', { class: 'chal__panel glass', role: 'tabpanel', id: 'chalPanel' });
+  const panel = h('div', { class: 'chal__panel', role: 'tabpanel', id: 'chalPanel' });
   let tween = null;
   const show = (i) => {
     const c = list[i];
@@ -316,11 +336,24 @@ function renderAlbum(el, photos, tags) {
 
   const cells = photos.map((ph, i) => {
     const b = h('button', { class: 'album__item', type: 'button', 'aria-label': t('Ampliar: {caption}', { caption: t(ph.caption) }) },
-      h('img', { src: asset(ph.file), alt: ph.caption, loading: 'lazy', width: String(ph.w), height: String(ph.h) }),
+      h('img', { src: asset(ph.file), alt: ph.caption, loading: 'lazy', width: ph.w ? String(ph.w) : null, height: ph.h ? String(ph.h) : null }),
       h('span', { class: 'album__cap', 'aria-hidden': 'true' }, ph.caption));
     b.addEventListener('click', () => open(shown.indexOf(i)));
     return h('li', { class: ph.size ? `is-${ph.size}` : null, 'data-reveal': '', style: `view-transition-name: ph${i}` }, b);
   });
+  // compacto: mostra uma ou duas fileiras e guarda o resto atrás de "Ver todas"
+  const pages = el.classList.contains('album--pages');
+  const small = matchMedia('(max-width: 759px)').matches;
+  const LIMIT = small ? 9 : pages ? 16 : 12;
+  let expanded = false;
+  const more = h('button', { class: 'album__more', type: 'button' });
+  const collapse = () => {
+    const extra = expanded ? [] : shown.slice(LIMIT);
+    cells.forEach((li, i) => li.classList.toggle('is-extra', extra.includes(i)));
+    more.hidden = !extra.length;
+    more.textContent = t(pages ? 'Ver todas as {n} páginas' : 'Ver todas as {n} fotos', { n: shown.length });
+  };
+  more.addEventListener('click', () => { expanded = true; collapse(); });
   const chips = [{ id: '', label: t('Todas') }, ...tags.map((g) => ({ ...g, label: t(g.label) }))].map((g) => {
     const n = g.id ? photos.filter((ph) => ph.tag === g.id).length : photos.length;
     const c = h('button', { class: 'album__chip', type: 'button', 'aria-pressed': String(!g.id), 'data-i18n': '' }, g.label, h('span', { class: 'mono' }, String(n)));
@@ -329,14 +362,16 @@ function renderAlbum(el, photos, tags) {
         shown = photos.map((ph, i) => i).filter((i) => !g.id || photos[i].tag === g.id);
         cells.forEach((li, i) => { li.hidden = !shown.includes(i); });
         chips.forEach((x) => x.setAttribute('aria-pressed', String(x === c)));
+        collapse();
       };
       if (document.startViewTransition && !reducedMotion) document.startViewTransition(apply);
       else apply();
     });
     return c;
   });
-  el.append(h('div', { class: 'album__filters', role: 'group', 'aria-label': t('Filtrar fotos') }, ...chips),
-    h('ul', { class: 'album__grid' }, ...cells), dlg);
+  el.append(tags.length ? h('div', { class: 'album__filters', role: 'group', 'aria-label': t('Filtrar fotos') }, ...chips) : '',
+    h('ul', { class: 'album__grid' }, ...cells), more, dlg);
+  collapse();
 }
 
 /* Sumário: filtro por eixo; cada trabalho baixa um PDF só dele (capa, páginas iniciais, abertura do

@@ -33,6 +33,7 @@
     <svg class="mark" viewBox="10 25 540 363" aria-hidden="true"><use href="#q-mark" x="10" y="25" width="540" height="363"/></svg>
   </a>
   <nav class="nav__links" aria-label="Capítulo">
+    <a href="../../">Início</a>
     <a href="#numeros">Números</a>
     <a href="#sumario">Sumário</a>
     <a href="#entregas">Entregas</a>
@@ -76,9 +77,9 @@
     </div>
   </section>
 
-  <section class="section" id="numeros" data-phase="8">
+  <section class="section band" id="numeros" data-phase="8">
     <div class="wrap">
-      <p class="kicker mono">O que o Quarks entregou, em números</p>
+      <h2 class="h2 display ledger__title" data-split>O que o Quarks entregou, em números</h2>
       <ul class="stats p-stats p-stats--big" data-bind="stats"></ul>
       <p class="p-summary" data-bind="summary" data-reveal></p>
     </div>
@@ -89,7 +90,6 @@
     <div class="wrap">
       <div class="section-head section-head--row">
         <div>
-          <p class="kicker mono">Sumário interativo</p>
           <h2 class="h2 display" data-split>26 trabalhos em seis eixos</h2>
         </div>
         <p class="muted" data-reveal>Escolha um eixo e baixe qualquer trabalho em PDF, com a capa e a ficha catalográfica dos anais.</p>
@@ -101,7 +101,6 @@
   <!-- LINHA DO TEMPO DA PRODUÇÃO EDITORIAL -->
   <section class="section" id="entregas" data-phase="8">
     <div class="wrap">
-      <p class="kicker mono">Linha do tempo</p>
       <h2 class="h2 display" data-split>Da proposta ao livro com ISBN</h2>
       <ol class="journey" data-bind="journey"></ol>
     </div>
@@ -112,7 +111,6 @@
     <div class="wrap">
       <div class="section-head section-head--row">
         <div>
-          <p class="kicker mono">Diagramação</p>
           <h2 class="h2 display" data-split>Páginas que o Quarks compôs</h2>
         </div>
         <p class="muted" data-reveal>Capa, páginas iniciais, as aberturas dos seis eixos e a primeira página de cada um dos 26 trabalhos. Toque numa página para ampliar.</p>
@@ -124,28 +122,22 @@
   <!-- A FEIRA: o evento que os anais registram -->
   <section class="section" id="feira" data-phase="8">
     <div class="wrap">
-      <p class="kicker mono">A feira</p>
       <h2 class="h2 display" data-split>Três dias de ciência no campus</h2>
       <ul class="axes">
-        <li class="axes__item glass" data-reveal><span class="axes__day mono">17 a 19/11/2025 · Mostra</span><h3 class="h3">Trabalhos em exposição</h3><p>Bancadas, salas temáticas, exposições e apresentações de palco, com projetos de ensino, pesquisa, extensão e dos projetos integradores dos cursos.</p></li>
-        <li class="axes__item glass" data-reveal><span class="axes__day mono">Competições</span><h3 class="h3">Foguetes e robôs</h3><p>Dez competições, entre elas o lançamento de foguetes e o futebol de robôs, que levaram a ciência para a quadra.</p></li>
-        <li class="axes__item glass" data-reveal><span class="axes__day mono">Integração</span><h3 class="h3">Uma feira de muitas semanas</h3><p>A V FEICE integrou a III Semana dos Técnicos e a III Engeweek, trouxe a pauta da Consciência Negra com o NEABI e marcou a estreia do curso de Programação de Jogos Digitais.</p></li>
+        <li class="axes__item" data-reveal><span class="axes__day mono">17 a 19/11/2025 · Mostra</span><h3 class="h3">Trabalhos em exposição</h3><p>Bancadas, salas temáticas, exposições e apresentações de palco, com projetos de ensino, pesquisa, extensão e dos projetos integradores dos cursos.</p></li>
+        <li class="axes__item" data-reveal><span class="axes__day mono">Competições</span><h3 class="h3">Foguetes e robôs</h3><p>Dez competições, entre elas o lançamento de foguetes e o futebol de robôs, que levaram a ciência para a quadra.</p></li>
+        <li class="axes__item" data-reveal><span class="axes__day mono">Integração</span><h3 class="h3">Uma feira de muitas semanas</h3><p>A V FEICE integrou a III Semana dos Técnicos e a III Engeweek, trouxe a pauta da Consciência Negra com o NEABI e marcou a estreia do curso de Programação de Jogos Digitais.</p></li>
       </ul>
-      <p class="kicker mono axes__kicker">A V FEICE em números</p>
+      <h3 class="h3 ledger__sub">A V FEICE em números</h3>
       <ul class="stats p-stats p-stats--event" data-bind="eventStats"></ul>
     </div>
   </section>
 
   <!-- QUEM FEZ ACONTECER -->
-  <section class="section" id="instituicoes" data-phase="8">
+  <section class="section paper" id="instituicoes" data-phase="8">
     <div class="wrap">
-      <p class="kicker mono">Realização e produção editorial</p>
       <h2 class="h2 display" data-split>Uma obra feita a muitas mãos</h2>
       <ul class="credits" data-bind="credits"></ul>
-      <div class="delivered glass" data-reveal>
-        <p class="kicker mono">O que o Quarks entregou</p>
-        <ul data-bind="delivered"></ul>
-      </div>
       <div class="p-links" data-bind="links" data-reveal></div>
     </div>
   </section>
@@ -155,7 +147,6 @@
     <div class="wrap grid-2 p-report">
       <a class="p-report__doc" data-bind="report" target="_blank" rel="noopener"><img alt="Capa dos Anais da V FEICE" width="480" height="679"></a>
       <div>
-        <p class="kicker mono">Obra publicada</p>
         <h2 class="h2 display" data-split>Anais da V FEICE</h2>
         <p class="isbn isbn--lg" data-reveal><span class="isbn__k">ISBN</span> <span class="isbn__n">978-65-84002-03-6</span></p>
         <p class="lead" data-reveal>Livro eletrônico de 152 páginas, terceiro volume dos Anais da FEICE, com organização de Lorena de Oliveira Souza Campello, Maria Simone Morais Soares e Felipe César Sousa e Silva. Publicado pelo Clube de Ciências Quarks.</p>

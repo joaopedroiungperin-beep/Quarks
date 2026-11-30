@@ -141,7 +141,7 @@ export function mount(container, { THREE }) {
     const w = container.clientWidth, h = container.clientHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / Math.max(1, h);
-    camera.position.z = w < 700 ? 13.5 : 10;
+    camera.position.z = w < 700 ? 11.5 : 10;
     root.position.x = w > 960 ? 1.8 : 0;
     camera.updateProjectionMatrix();
   };

@@ -35,6 +35,7 @@
     <svg class="mark" viewBox="10 25 540 363" aria-hidden="true"><use href="#q-mark" x="10" y="25" width="540" height="363"/></svg>
   </a>
   <nav class="nav__links" aria-label="Capítulo">
+    <a href="../../">Início</a>
     <a href="#jornada">Jornada</a>
     <a href="#obras">Obras</a>
     <a href="#registros">Registros</a>
@@ -75,8 +76,9 @@
     </div>
   </section>
 
-  <section class="section" data-phase="8">
+  <section class="section band" data-phase="8">
     <div class="wrap">
+      <h2 class="h2 display ledger__title" data-split>O projeto em números</h2>
       <ul class="stats p-stats" data-bind="stats"></ul>
       <p class="p-summary" data-bind="summary" data-reveal></p>
     </div>
@@ -84,7 +86,6 @@
 
   <section class="section" id="jornada" data-phase="8">
     <div class="wrap">
-      <p class="kicker mono">Jornada do projeto</p>
       <h2 class="h2 display" data-split>Uma revolução na educação sergipana</h2>
       <ol class="journey" data-bind="journey"></ol>
     </div>
@@ -94,7 +95,6 @@
     <div class="wrap">
       <div class="section-head section-head--row">
         <div>
-          <p class="kicker mono">Nas escolas</p>
           <h2 class="h2 display" data-split>O projeto em sala de aula</h2>
         </div>
         <p class="muted" data-reveal>Formação de professores, experimentos com materiais simples e mostras científicas nas escolas participantes.</p>
@@ -103,16 +103,15 @@
     </div>
   </section>
 
-  <section class="section" id="obras" data-phase="8">
+  <section class="section paper" id="obras" data-phase="8">
     <div class="wrap">
       <div class="section-head section-head--row">
         <div>
-          <p class="kicker mono">Materiais didáticos personalizados</p>
           <h2 class="h2 display" data-split>Doze obras que ficam na escola</h2>
         </div>
-        <p class="muted" data-reveal>Clique em uma capa para abrir o PDF.</p>
+        <p class="muted" data-reveal>Abra uma capa para ler o PDF.</p>
       </div>
-      <ul class="shelf" data-bind="publications"></ul>
+      <ul class="shelf" data-rail data-bind="publications"></ul>
     </div>
   </section>
 
@@ -120,12 +119,11 @@
     <div class="wrap">
       <div class="section-head section-head--row">
         <div>
-          <p class="kicker mono">Registros do projeto</p>
           <h2 class="h2 display" data-split>Em movimento</h2>
         </div>
-        <p class="muted" data-reveal>Os vídeos carregam do Instagram só quando você clica.</p>
+        <p class="muted" data-reveal>Os vídeos só carregam do Instagram quando você dá o play.</p>
       </div>
-      <ul class="reels" data-bind="reels"></ul>
+      <ul class="reels" data-rail data-bind="reels"></ul>
     </div>
   </section>
 
@@ -133,10 +131,9 @@
     <div class="wrap grid-2 p-report">
       <a class="p-report__doc" data-bind="report" target="_blank" rel="noopener"><img alt="Capa do relatório final do projeto" width="480" height="621"></a>
       <div>
-        <p class="kicker mono">Demonstrativos finais</p>
         <h2 class="h2 display" data-split>Relatório final do projeto</h2>
         <p class="lead" data-reveal>Toda a execução documentada: escolas atendidas, formações, visitas técnicas, mostras e publicações.</p>
-        <div class="p-partner glass" data-bind="partner" data-reveal></div>
+        <div class="p-partner" data-bind="partner" data-reveal></div>
         <div class="hero__actions" data-reveal>
           <a class="btn" data-bind="reportBtn" target="_blank" rel="noopener">Abrir relatório (PDF)</a>
           <a class="btn btn--ghost" href="../../#portfolio">Voltar ao portfólio</a>

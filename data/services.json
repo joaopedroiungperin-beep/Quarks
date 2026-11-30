@@ -9,7 +9,11 @@
       "Física, Química e Biologia",
       "Acompanhados de material instrucional completo"
     ],
-    "accent": "cyan"
+    "accent": "cyan",
+    "projects": [
+      "energia-sustentavel",
+      "fiicest"
+    ]
   },
   {
     "id": "formacao",
@@ -21,21 +25,10 @@
       "Metodologia mão na massa",
       "Acompanhamento da aplicação"
     ],
-    "accent": "orange"
-  },
-  {
-    "id": "publicacoes",
-    "title": "Material Didático & Publicações",
-    "kicker": "Conteúdos alinhados à BNCC, com ISBN",
-    "summary": "Catorze obras com ISBN registrado: as onze apostilas temáticas e o Guia prático para experimentos didáticos (obra completa, volume único) do projeto Energia Sustentável é Fundamental, o livro “Ciência mão na massa: desafios e soluções para um futuro sustentável” e os Anais da V FEICE, do IFS Campus Estância.",
-    "points": [
-      "14 obras com ISBN registrado",
-      "Ciência mão na massa (ISBN 978-65-84002-02-9)",
-      "Guia prático, obra completa (ISBN 978-65-84002-01-2)",
-      "Anais da V FEICE (ISBN 978-65-84002-03-6)",
-      "Anais da FIICEST 2026 com ISBN"
-    ],
-    "accent": "green"
+    "accent": "orange",
+    "projects": [
+      "energia-sustentavel"
+    ]
   },
   {
     "id": "feiras",
@@ -44,10 +37,93 @@
     "summary": "Organização de eventos que colocam estudantes sergipanos como protagonistas da pesquisa e da inovação.",
     "points": [
       "OSFIC: Olimpíada Sergipana Fundamental de Inovação e Ciências",
-      "FIICEST 2026: Feira Interdisciplinar de Inovação, Ciência e Tecnologia, no IFS Campus Estância",
-      "Publicação oficial dos Anais com ISBN pelo Quarks"
+      "FIICEST: Feira da Indústria e Integração Científica de Estância, correalizada no IFS Campus Estância",
+      "Ideathon com R$ 4.500 em prêmios patrocinados pelo Quarks"
     ],
-    "accent": "orange"
+    "accent": "orange",
+    "projects": [
+      "osfic",
+      "fiicest"
+    ]
+  },
+  {
+    "id": "mobilizacao",
+    "title": "Mobilização Escolar & Divulgação",
+    "kicker": "Campanhas que levam olimpíadas às escolas",
+    "summary": "Visitas com palestra gamificada, articulação com professores e campanhas impulsionadas nas redes, com o resultado medido nos painéis de dados da própria olimpíada.",
+    "points": [
+      "DONEE: 16 escolas visitadas em seis cidades",
+      "Sergipe com 288% da meta estadual de inscritos na ONEE",
+      "Análise dos painéis de BI para comprovar o impacto"
+    ],
+    "accent": "yellow",
+    "projects": [
+      "onee"
+    ]
+  },
+  {
+    "id": "comunicacao",
+    "title": "Comunicação & Identidade Visual",
+    "kicker": "Marca, site e redes para eventos científicos",
+    "summary": "Identidade visual, site com domínio próprio, gestão de redes e peças gráficas para feiras e olimpíadas, do primeiro traço da marca à divulgação final.",
+    "points": [
+      "FIICEST: marca, site fiicest.com.br e redes @fiicest",
+      "OSFIC: identidade, site com inscrição on-line e Instagram",
+      "185,7 mil visualizações na campanha da FIICEST"
+    ],
+    "accent": "orange",
+    "projects": [
+      "fiicest",
+      "osfic"
+    ]
+  },
+  {
+    "id": "transmissao",
+    "title": "Transmissão & Audiovisual",
+    "kicker": "Cobertura ao vivo e vídeos para o YouTube",
+    "summary": "Equipe, câmeras e internet de redundância para transmitir eventos ao vivo, com edição de matérias e entrevistas curtas depois.",
+    "points": [
+      "14 horas ao vivo nos dois dias da FIICEST",
+      "14 vídeos editados e 16 entrevistas curtas",
+      "Acervo publicado no YouTube @FIICEST"
+    ],
+    "accent": "cyan",
+    "projects": [
+      "fiicest"
+    ]
+  },
+  {
+    "id": "publicacoes",
+    "title": "Material Didático & Publicações",
+    "kicker": "Conteúdos alinhados à BNCC, com ISBN",
+    "summary": "Catorze obras com ISBN registrado: as apostilas temáticas e o guia de experimentos do projeto Energia Sustentável é Fundamental, o livro “Ciência mão na massa” e os Anais da V FEICE.",
+    "points": [
+      "Ciência mão na massa (ISBN 978-65-84002-02-9)",
+      "Guia prático, obra completa (ISBN 978-65-84002-01-2)",
+      "Anais da V FEICE (ISBN 978-65-84002-03-6)",
+      "Anais da FIICEST 2026 com ISBN"
+    ],
+    "accent": "green",
+    "projects": [
+      "energia-sustentavel",
+      "feice"
+    ]
+  },
+  {
+    "id": "editorial",
+    "title": "Produção Editorial de Anais",
+    "kicker": "Diagramação em LaTeX, ISBN e ficha catalográfica",
+    "summary": "Anais de feiras e eventos científicos diagramados no padrão acadêmico, com capa, sumário navegável e os registros oficiais da obra.",
+    "points": [
+      "Anais da V FEICE: 152 páginas e 26 trabalhos",
+      "Anais da FIICEST: 24 trabalhos em 145 páginas",
+      "Um PDF por trabalho, com capa e ficha catalográfica"
+    ],
+    "accent": "green",
+    "projects": [
+      "feice",
+      "fiicest"
+    ]
   },
   {
     "id": "inovacao",
@@ -82,7 +158,10 @@
       "Acompanhamento em sala",
       "Avaliação contínua por projetos"
     ],
-    "accent": "orange"
+    "accent": "orange",
+    "projects": [
+      "energia-sustentavel"
+    ]
   },
   {
     "id": "personalizados",
@@ -94,6 +173,10 @@
       "Kits, formação e publicações integrados",
       "Legado: transferência real de tecnologia"
     ],
-    "accent": "cyan"
+    "accent": "cyan",
+    "projects": [
+      "energia-sustentavel",
+      "osfic"
+    ]
   }
 ]
