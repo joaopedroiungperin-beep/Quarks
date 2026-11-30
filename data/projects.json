@@ -379,7 +379,8 @@
         "role": "Apoio",
         "name": "ASCI",
         "detail": "Associação Sergipana de Ciência, que assina os certificados com a coordenação",
-        "logo": "assets/img/parceiros/asci.webp"
+        "logo": "assets/img/parceiros/asci-negativo.webp",
+        "color": true
       }
     ],
     "delivered": [
@@ -1745,6 +1746,453 @@
       "152 páginas diagramadas em LaTeX pelo Quarks",
       "ISBN 978-65-84002-03-6 e ficha catalográfica",
       "Uma obra publicada, aberta a quem quiser ler"
+    ]
+  },
+  {
+    "slug": "onee",
+    "title": "DONEE",
+    "subtitle": "Divulgação da Olimpíada Nacional de Eficiência Energética",
+    "edition": "5ª edição · 2026",
+    "year": "2026",
+    "with": "Conselho de Consumidores da Energisa Sergipe",
+    "url": "projetos/onee/",
+    "cover": "assets/img/projetos/onee.webp",
+    "keywords": [
+      "Divulgação",
+      "Visitas às escolas",
+      "Campanha digital"
+    ],
+    "tags": [
+      "Palestras gamificadas",
+      "Tráfego pago",
+      "Análise de BI"
+    ],
+    "places": [
+      "Aracaju",
+      "São Cristóvão",
+      "Nossa Senhora do Socorro",
+      "Lagarto",
+      "Itabaiana",
+      "Estância"
+    ],
+    "summary": "A ONEE 2026, olimpíada da ANEEL sobre o uso seguro e eficiente da energia, tinha para Sergipe uma meta estadual de 6.499 estudantes inscritos. Contratado pelo Conselho de Consumidores da Energisa Sergipe, o Quarks levou a olimpíada a 16 escolas em seis cidades e impulsionou a campanha no Instagram entre 1º e 15 de setembro de 2026. Nesses 15 dias foram 12.042 inscrições, e o estado fechou com 18.747 estudantes, 288% da meta estadual.",
+    "stats": [
+      {
+        "value": 18747,
+        "label": "estudantes inscritos em todo o estado, 288% da meta estadual de 6.499"
+      },
+      {
+        "value": 12042,
+        "label": "inscrições em 15 dias de campanha, 3,3 vezes o ritmo de agosto"
+      },
+      {
+        "value": 236,
+        "suffix": "%",
+        "label": "da meta da Energisa Sergipe: 15.063 inscritos na área da distribuidora, para uma meta de 6.393; o maior índice entre as nove distribuidoras da Energisa"
+      },
+      {
+        "value": 16,
+        "label": "escolas visitadas em seis cidades, das redes pública e privada"
+      },
+      {
+        "value": 17.4,
+        "suffix": "k",
+        "label": "pessoas alcançadas no Instagram, com 35,5 mil visualizações"
+      }
+    ],
+    "eventStats": [
+      {
+        "value": 213,
+        "label": "educadores cadastrados, multiplicando a ONEE nas escolas"
+      },
+      {
+        "value": 100,
+        "label": "escolas com educadores cadastrados"
+      },
+      {
+        "value": 32,
+        "label": "municípios sergipanos, 43% do estado"
+      },
+      {
+        "value": 140,
+        "label": "educadores concluíram a trilha de capacitação da ONEE"
+      },
+      {
+        "value": 56.6,
+        "label": "estudantes inscritos por educador, em média"
+      },
+      {
+        "prefix": "+",
+        "value": 523,
+        "suffix": "%",
+        "label": "inscrições na rede federal, após as visitas ao Codap e a cinco campi do IFS"
+      }
+    ],
+    "compare": [
+      {
+        "label": "Rede federal",
+        "before": 240,
+        "after": 1496
+      },
+      {
+        "label": "Rede estadual",
+        "before": 3605,
+        "after": 6273
+      },
+      {
+        "label": "Rede municipal",
+        "before": 1170,
+        "after": 1370
+      },
+      {
+        "label": "Rede privada",
+        "before": 2522,
+        "after": 2903
+      },
+      {
+        "label": "Total",
+        "before": 7537,
+        "after": 12042
+      }
+    ],
+    "journey": [
+      {
+        "title": "A meta",
+        "text": "A ONEE fixou para Sergipe uma meta estadual de 6.499 estudantes inscritos, do 8º ano do Ensino Fundamental ao 2º ano do Ensino Médio."
+      },
+      {
+        "title": "Agosto",
+        "text": "7.537 inscrições no fluxo orgânico, cerca de 243 por dia, com peso maior da rede privada."
+      },
+      {
+        "title": "A greve",
+        "text": "Com a rede estadual paralisada, o Quarks levou as visitas a escolas abertas e passou a verba de logística para o Instagram."
+      },
+      {
+        "title": "Nas escolas",
+        "text": "De 1º a 15 de setembro, 16 escolas em seis cidades receberam palestra gamificada, cartazes, folhetos e reunião com a coordenação."
+      },
+      {
+        "title": "No Instagram",
+        "text": "Um carrossel impulsionado só para Sergipe alcançou 17.361 pessoas e levou 490 visitas ao site da ONEE."
+      },
+      {
+        "title": "15 de setembro",
+        "text": "Fim das inscrições: 18.747 estudantes, 288% da meta estadual, e a Energisa Sergipe com 236% da meta da distribuidora, liderando as nove distribuidoras da Energisa."
+      },
+      {
+        "title": "Final em Brasília",
+        "text": "Dois estudantes de escolas estaduais sergipanas chegaram à final nacional, um deles em 8º lugar no Ensino Fundamental."
+      }
+    ],
+    "credits": [
+      {
+        "role": "Contratante",
+        "name": "Conselho de Consumidores da Energisa Sergipe (CONCESE)",
+        "detail": "Representa os consumidores da área de concessão da Energisa Sergipe",
+        "logo": "assets/img/parceiros/concese-wide.webp"
+      },
+      {
+        "role": "Iniciativa",
+        "name": "ANEEL · Programa de Eficiência Energética",
+        "detail": "A ONEE é uma ação do PEE, regulado pela Agência Nacional de Energia Elétrica",
+        "logo": "assets/img/parceiros/aneel-pee.webp"
+      },
+      {
+        "role": "Olimpíada",
+        "name": "ONEE 2026",
+        "detail": "Coordenação do Instituto Abradee, com 48 distribuidoras de energia",
+        "logo": "assets/img/parceiros/onee.webp",
+        "color": true
+      }
+    ],
+    "quarksRole": {
+      "role": "Divulgação em Sergipe",
+      "detail": "Visitas às escolas, materiais e campanha digital"
+    },
+    "delivered": [
+      "Visitas a 16 escolas em seis cidades, com palestra e dinâmica gamificada",
+      "Cartazes e folhetos da ONEE nos murais e com as coordenações",
+      "Reuniões com coordenadores para inscrever as turmas",
+      "Articulação com professores da rede estadual durante a greve",
+      "Campanha impulsionada no Instagram, só para Sergipe",
+      "Relatório técnico com a análise dos painéis de BI da ONEE"
+    ],
+    "photos": [
+      {
+        "file": "assets/img/projetos/onee/codap-palestra-01.webp",
+        "caption": "Palestra sobre a ONEE no Codap, em São Cristóvão",
+        "tag": "palestras",
+        "w": 800,
+        "h": 1067,
+        "size": "big"
+      },
+      {
+        "file": "assets/img/projetos/onee/codap-palestra-02.webp",
+        "caption": "Turmas do Codap acompanham a apresentação",
+        "tag": "palestras",
+        "w": 800,
+        "h": 1067,
+        "size": "wide"
+      },
+      {
+        "file": "assets/img/projetos/onee/ifs-lagarto-mural.webp",
+        "caption": "Cartaz da ONEE no mural do IFS Campus Lagarto",
+        "tag": "palestras",
+        "w": 1200,
+        "h": 900
+      },
+      {
+        "file": "assets/img/projetos/onee/sesi-mural.webp",
+        "caption": "Cartaz da ONEE no mural do Sesi Augusto Franco",
+        "tag": "palestras",
+        "w": 1200,
+        "h": 980
+      },
+      {
+        "file": "assets/img/projetos/onee/codap-palestra-03.webp",
+        "caption": "Apresentação da ONEE no auditório do Codap",
+        "tag": "palestras",
+        "w": 800,
+        "h": 1067
+      },
+      {
+        "file": "assets/img/projetos/onee/codap-palestra-04.webp",
+        "caption": "Estudantes do Codap na palestra da ONEE",
+        "tag": "palestras",
+        "w": 1200,
+        "h": 900
+      },
+      {
+        "file": "assets/img/projetos/onee/codap-palestra-05.webp",
+        "caption": "Turmas do Codap na palestra",
+        "tag": "palestras",
+        "w": 800,
+        "h": 1067
+      },
+      {
+        "file": "assets/img/projetos/onee/codap-palestra-06.webp",
+        "caption": "Estudantes do Codap acompanham a apresentação",
+        "tag": "palestras",
+        "w": 800,
+        "h": 1067
+      },
+      {
+        "file": "assets/img/projetos/onee/codap-palestra-07.webp",
+        "caption": "Palestra da ONEE no Codap",
+        "tag": "palestras",
+        "w": 800,
+        "h": 1067
+      },
+      {
+        "file": "assets/img/projetos/onee/ifs-lagarto-reuniao.webp",
+        "caption": "Reunião com a equipe do IFS Campus Lagarto",
+        "tag": "coordenacao",
+        "w": 1200,
+        "h": 900
+      },
+      {
+        "file": "assets/img/projetos/onee/maple-bear-reuniao.webp",
+        "caption": "Folheto da ONEE com a coordenação da Maple Bear",
+        "tag": "coordenacao",
+        "w": 1200,
+        "h": 900
+      },
+      {
+        "file": "assets/img/projetos/onee/amadeus-reuniao.webp",
+        "caption": "Folhetos para a inscrição das turmas no Colégio Amadeus",
+        "tag": "coordenacao",
+        "w": 1200,
+        "h": 900
+      },
+      {
+        "file": "assets/img/projetos/onee/vita-reuniao.webp",
+        "caption": "Reunião de engajamento no Colégio Vita",
+        "tag": "coordenacao",
+        "w": 1200,
+        "h": 900,
+        "size": "wide"
+      },
+      {
+        "file": "assets/img/projetos/onee/vita-reuniao-02.webp",
+        "caption": "Materiais da ONEE entregues no Colégio Vita",
+        "tag": "coordenacao",
+        "w": 1200,
+        "h": 900
+      },
+      {
+        "file": "assets/img/projetos/onee/ifs-lagarto.webp",
+        "caption": "IFS Campus Lagarto",
+        "tag": "escolas",
+        "w": 1200,
+        "h": 900
+      },
+      {
+        "file": "assets/img/projetos/onee/ifs-socorro.webp",
+        "caption": "IFS Campus Nossa Senhora do Socorro",
+        "tag": "escolas",
+        "w": 800,
+        "h": 931
+      },
+      {
+        "file": "assets/img/projetos/onee/escola-lavoisier.webp",
+        "caption": "Colégio Lavoisier",
+        "tag": "escolas",
+        "w": 1200,
+        "h": 900
+      },
+      {
+        "file": "assets/img/projetos/onee/cea.webp",
+        "caption": "Colégio CEA, em Aracaju",
+        "tag": "escolas",
+        "w": 1200,
+        "h": 900
+      },
+      {
+        "file": "assets/img/projetos/onee/master.webp",
+        "caption": "Colégio Master",
+        "tag": "escolas",
+        "w": 800,
+        "h": 1067
+      },
+      {
+        "file": "assets/img/projetos/onee/amadeus.webp",
+        "caption": "Colégio Amadeus",
+        "tag": "escolas",
+        "w": 1200,
+        "h": 900
+      },
+      {
+        "file": "assets/img/projetos/onee/jardins.webp",
+        "caption": "Colégio Jardins",
+        "tag": "escolas",
+        "w": 1200,
+        "h": 900
+      },
+      {
+        "file": "assets/img/projetos/onee/maple-bear.webp",
+        "caption": "Maple Bear, unidade 13 de Julho",
+        "tag": "escolas",
+        "w": 1200,
+        "h": 900
+      },
+      {
+        "file": "assets/img/projetos/onee/purificacao.webp",
+        "caption": "Colégio Purificação",
+        "tag": "escolas",
+        "w": 1200,
+        "h": 900
+      },
+      {
+        "file": "assets/img/projetos/onee/santa-fe.webp",
+        "caption": "Colégio Santa Fé",
+        "tag": "escolas",
+        "w": 800,
+        "h": 1067
+      },
+      {
+        "file": "assets/img/projetos/onee/vita.webp",
+        "caption": "Colégio Vita",
+        "tag": "escolas",
+        "w": 1200,
+        "h": 900
+      },
+      {
+        "file": "assets/img/projetos/onee/cea-fachada.webp",
+        "caption": "Fachada do Colégio CEA",
+        "tag": "escolas",
+        "w": 1200,
+        "h": 900
+      },
+      {
+        "file": "assets/img/projetos/onee/cea-visita.webp",
+        "caption": "Visita ao Colégio CEA",
+        "tag": "escolas",
+        "w": 1200,
+        "h": 900
+      },
+      {
+        "file": "assets/img/projetos/onee/master-visita.webp",
+        "caption": "Visita ao Colégio Master",
+        "tag": "escolas",
+        "w": 1200,
+        "h": 900
+      },
+      {
+        "file": "assets/img/projetos/onee/master-recepcao.webp",
+        "caption": "Recepção do Colégio Master",
+        "tag": "escolas",
+        "w": 1200,
+        "h": 900
+      },
+      {
+        "file": "assets/img/projetos/onee/amadeus-visita.webp",
+        "caption": "Visita ao Colégio Amadeus",
+        "tag": "escolas",
+        "w": 1200,
+        "h": 900
+      },
+      {
+        "file": "assets/img/projetos/onee/jardins-visita.webp",
+        "caption": "Visita ao Colégio Jardins",
+        "tag": "escolas",
+        "w": 1200,
+        "h": 900
+      },
+      {
+        "file": "assets/img/projetos/onee/santa-fe-visita.webp",
+        "caption": "Visita ao Colégio Santa Fé",
+        "tag": "escolas",
+        "w": 1200,
+        "h": 900
+      }
+    ],
+    "albumTags": [
+      {
+        "id": "palestras",
+        "label": "Palestras e murais"
+      },
+      {
+        "id": "coordenacao",
+        "label": "Com as coordenações"
+      },
+      {
+        "id": "escolas",
+        "label": "Escolas visitadas"
+      }
+    ],
+    "links": [
+      {
+        "label": "Site da ONEE",
+        "value": "onee.org.br",
+        "href": "https://onee.org.br/"
+      },
+      {
+        "label": "Painel de resultados",
+        "value": "Power BI",
+        "href": "https://app.powerbi.com/view?r=eyJrIjoiOGFiYWY4YWMtMTNmNi00ODY3LWIyMGItMmEyNmI1YWY4NmI2IiwidCI6IjE0YjgwNGM5LWRiM2EtNDQxYS1iZDk5LTEyZGExNDVmNTVkYiJ9"
+      },
+      {
+        "label": "Resultado da final",
+        "value": "onee.org.br",
+        "href": "https://onee.org.br/resultado-2fase-onee-2026/"
+      },
+      {
+        "label": "Instagram do Quarks",
+        "value": "@quarks.club",
+        "href": "https://www.instagram.com/quarks.club/"
+      }
+    ],
+    "scene": "projetos/onee/scene.js",
+    "stageLength": "900%",
+    "stageLines": [
+      "Agosto: 7.537 inscrições, cerca de 243 por dia",
+      "1º de setembro: o Quarks em 16 escolas de seis cidades",
+      "No Instagram, 17.361 pessoas alcançadas em Sergipe",
+      "213 professores em 100 escolas de 32 municípios",
+      "Setembro: 12.042 inscrições em 15 dias, 803 por dia",
+      "18.747 inscritos em Sergipe: 288% da meta estadual",
+      "236% da meta da distribuidora: a Energisa Sergipe lidera as nove da Energisa"
     ]
   }
 ]

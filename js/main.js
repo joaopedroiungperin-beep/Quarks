@@ -3,9 +3,9 @@
    o fundo WebGL (Three.js, import dinâmico) e as seções com dados são
    montados assim que a marca termina de se desenhar. */
 
-import { $$, loadJSON, initScroll, initNav, initGlassGlow, initReveals, hasGSAP, reducedMotion } from './core.js';
+import { $$, loadJSON, initScroll, initNav, initGlassGlow, initReveals, initRails, hasGSAP, reducedMotion } from './core.js';
 import { runPreloader } from './preloader.js';
-import { initShowcase, initBenefits, initVirada, initRace, initProposta, initIdebMap, initStudies, initCompare, initPortfolio, initTeam, initTransparency } from './sections.js';
+import { initShowcase, initBenefits, initVirada, initRace, initProposta, initIdebMap, initStudies, initCompare, initPortfolio, initTeam, initTransparency, initPatents } from './sections.js';
 import { initLattice } from './lattice.js';
 import { initForms } from './forms.js';
 import { initI18n } from './i18n.js';
@@ -36,6 +36,7 @@ async function mountHeavy() {
   initVirada();
   initRace();
   initProposta();
+  initPatents();
   await Promise.all([
     safe(initShowcase()),
     safe(initStudies()),
@@ -45,6 +46,7 @@ async function mountHeavy() {
     safe(initTransparency()),
     safe(initLattice()),
   ]);
+  initRails();
   // cosmos (WebGL) por último, fora do caminho crítico
   idle(() => import('./cosmos.js')
     .then(({ createCosmos }) => { cosmos = createCosmos(document.getElementById('field'), { sections: $$('[data-phase]') }); window.__cosmos = cosmos; })

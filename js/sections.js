@@ -6,26 +6,53 @@ import { t } from './i18n.js';
 const ICON_ARROW = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const ICON_DOC = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>';
 
-const orbit = () => {
-  const s = '<svg viewBox="0 0 64 64" aria-hidden="true"><ellipse class="o" cx="32" cy="32" rx="30" ry="11"/><ellipse class="o" cx="32" cy="32" rx="11" ry="30"/><circle class="c" cx="32" cy="32" r="5"/></svg>';
-  return h('div', { class: 'svc__orbit', html: s });
+/* Ilustração de cada frente de atuação (SVG desenhado aqui, animado em main.css).
+   O estado padrão de cada peça é o final; as animações partem do início e só rodam com o card na tela. */
+const gear = (cx, cy, r, n) => {
+  const pts = [];
+  for (let i = 0; i < n * 4; i++) {
+    const a = (i / (n * 4)) * Math.PI * 2, rr = i % 4 < 2 ? r + 7 : r;
+    pts.push(`${(cx + Math.cos(a) * rr).toFixed(1)},${(cy + Math.sin(a) * rr).toFixed(1)}`);
+  }
+  return `<polygon points="${pts.join(' ')}"/><circle cx="${cx}" cy="${cy}" r="${(r * 0.32).toFixed(1)}"/>`;
 };
+const ART = {
+  kits: '<rect x="26" y="44" width="34" height="52" rx="4"/><path d="M43 44v-8M36 60h14M43 53v14M36 82h14"/><path class="ln" pathLength="1" d="M60 70h50V40h60v30h12"/><circle class="led" cx="196" cy="70" r="14"/><path d="M190 84v14M202 84v14"/>',
+  formacao: '<rect x="30" y="14" width="180" height="78" rx="3"/><path d="M120 92v14M98 106h44"/><path class="ln" pathLength="1" d="M48 78c32-2 50-46 80-42s48 26 66-8"/><circle class="pop" cx="194" cy="28" r="4"/>',
+  feiras: '<path d="M30 108h180"/><rect class="up" x="96" y="50" width="48" height="58"/><rect class="up up--2" x="48" y="70" width="48" height="38"/><rect class="up up--3" x="144" y="82" width="48" height="26"/><g class="swing"><path d="M120 6v16"/><circle cx="120" cy="31" r="9"/></g>',
+  mobilizacao: '<path d="M20 100h200"/><ellipse class="ring" cx="60" cy="100" rx="18" ry="5"/><ellipse class="ring ring--2" cx="120" cy="100" rx="18" ry="5"/><ellipse class="ring ring--3" cx="180" cy="100" rx="18" ry="5"/><g class="drop"><path d="M60 94c-10-12-14-20-14-28a14 14 0 0 1 28 0c0 8-4 16-14 28z"/><circle cx="60" cy="66" r="5"/></g><g class="drop drop--2"><path d="M120 94c-10-12-14-20-14-28a14 14 0 0 1 28 0c0 8-4 16-14 28z"/><circle cx="120" cy="66" r="5"/></g><g class="drop drop--3"><path d="M180 94c-10-12-14-20-14-28a14 14 0 0 1 28 0c0 8-4 16-14 28z"/><circle cx="180" cy="66" r="5"/></g>',
+  comunicacao: '<path d="M40 50h22l48-26v72L62 70H40z"/><path d="M62 70l8 26h12l-6-26"/><path class="wave" d="M128 46a20 20 0 0 1 0 28"/><path class="wave wave--2" d="M142 34a38 38 0 0 1 0 52"/><path class="wave wave--3" d="M156 22a56 56 0 0 1 0 76"/>',
+  transmissao: '<rect x="30" y="12" width="180" height="88" rx="4"/><path d="M100 100l-8 12h56l-8-12"/><circle class="rec" cx="50" cy="30" r="6"/><rect class="eq" x="78" y="44" width="12" height="44"/><rect class="eq eq--2" x="100" y="44" width="12" height="44"/><rect class="eq eq--3" x="122" y="44" width="12" height="44"/><rect class="eq eq--4" x="144" y="44" width="12" height="44"/><rect class="eq eq--5" x="166" y="44" width="12" height="44"/>',
+  publicacoes: '<path d="M120 26c-20-10-50-12-80-6v80c30-6 60-4 80 6"/><path d="M120 26c20-10 50-12 80-6v80c-30-6-60-4-80 6"/><path d="M120 26v80"/><path class="flip" d="M120 26c20-10 50-12 80-6v80c-30-6-60-4-80 6z"/>',
+  editorial: '<rect x="40" y="10" width="110" height="100" rx="2"/><path class="ln" pathLength="1" d="M56 28h76"/><path class="ln ln--2" pathLength="1" d="M56 44h82"/><path class="ln ln--3" pathLength="1" d="M56 58h66"/><path class="ln ln--4" pathLength="1" d="M56 72h78"/><path class="ln ln--5" pathLength="1" d="M56 86h50"/><path class="bars" d="M168 40v52M173 40v52M176 40v52M182 40v52M186 40v52M189 40v52M195 40v52M200 40v52M204 40v52"/>',
+  inovacao: '<path d="M120 16a30 30 0 0 0-18 54c4 4 6 8 6 14h24c0-6 2-10 6-14a30 30 0 0 0-18-54z"/><path d="M108 92h24M111 100h18"/><path class="ln" pathLength="1" d="M110 70l5-20 5 11 5-11 5 20"/><path class="ray" d="M78 30l-14-8M162 30l14-8M72 52H56M168 52h16M120 4V-6"/>',
+  ambiental: '<path d="M60 106h120"/><path class="ln" pathLength="1" d="M120 106V54"/><path class="leaf" d="M120 76c-6-14-22-18-34-14 4 12 18 18 34 14z"/><path class="leaf leaf--2" d="M120 62c6-14 22-18 34-14-4 12-18 18-34 14z"/><path class="fall" d="M172 12c-6 8-8 12-8 15a8 8 0 0 0 16 0c0-3-2-7-8-15z"/>',
+  consultoria: '<rect x="70" y="8" width="100" height="104" rx="3"/><rect x="84" y="24" width="14" height="14"/><rect x="84" y="54" width="14" height="14"/><rect x="84" y="84" width="14" height="14"/><path d="M108 31h46M108 61h46M108 91h46"/><path class="ln" pathLength="1" d="M86 31l4 4 8-9"/><path class="ln ln--3" pathLength="1" d="M86 61l4 4 8-9"/><path class="ln ln--5" pathLength="1" d="M86 91l4 4 8-9"/>',
+  personalizados: `<g class="cog">${gear(96, 62, 30, 8)}</g><g class="cog cog--2">${gear(150, 50, 20, 6)}</g>`,
+};
+const art = (id) => h('div', { class: `svc__art svc__art--${id}`, 'aria-hidden': 'true', html: `<svg viewBox="0 0 240 120">${ART[id] || ART.personalizados}</svg>` });
 
 /* ---------- 04 · Atuação: vitrine horizontal ---------- */
 export async function initShowcase() {
   const track = $('#showcaseTrack');
   if (!track) return;
-  const services = await loadJSON('services');
-  services.forEach((s, i) => {
-    track.append(h('article', { class: 'svc glass', 'data-accent': s.accent, id: `atuacao-${s.id}` },
-      h('span', { class: 'svc__n' }, String(i + 1).padStart(2, '0') + ' / ' + String(services.length).padStart(2, '0')),
-      orbit(),
+  const [services, projects] = await Promise.all([loadJSON('services'), loadJSON('projects')]);
+  const bySlug = Object.fromEntries(projects.map((p) => [p.slug, p]));
+  services.forEach((s) => {
+    const used = (s.projects || []).map((slug) => bySlug[slug]).filter(Boolean);
+    track.append(h('article', { class: 'svc', 'data-accent': s.accent, id: `atuacao-${s.id}` },
+      art(s.id),
       h('h3', {}, s.title),
       h('p', { class: 'svc__kicker' }, s.kicker),
-      h('p', {}, s.summary),
+      h('p', { class: 'svc__sum' }, s.summary),
       h('ul', {}, s.points.map((p) => h('li', {}, p))),
+      used.length ? h('p', { class: 'svc__proj' }, h('span', {}, t('Onde já aplicamos:')), ' ',
+        ...used.flatMap((p, i) => [i ? ', ' : '', h('a', { href: asset(p.url) }, p.title)])) : null,
     ));
   });
+  // as ilustrações só animam com o card na tela
+  const io = new IntersectionObserver((ents) => ents.forEach((e) => e.target.classList.toggle('is-on', e.isIntersecting)), { threshold: 0.35 });
+  $$('.svc', track).forEach((c) => io.observe(c));
 
   if (!hasGSAP() || reducedMotion) return;
   const { gsap, ScrollTrigger } = window;
@@ -101,13 +128,16 @@ export function initBenefits() {
   const mm = gsap.matchMedia();
   mm.add('(min-width: 960px)', () => {
     window.ScrollTrigger.create({
-      trigger: '#benefits', start: 'top top', end: '+=' + items.length * 38 + '%', pin: '.benefits__inner', scrub: true,
+      trigger: '#benefits', start: 'top top', end: '+=' + items.length * 62 + '%', pin: '.benefits__inner', scrub: true,
       onUpdate: (st) => { setProgress(st.progress); setActive(Math.min(items.length - 1, Math.floor(st.progress * items.length))); },
     });
   });
+  // telas menores: o bloco também fica preso, logo abaixo da barra, e cada benefício ganha meia tela de rolagem
   mm.add('(max-width: 959px)', () => {
-    window.ScrollTrigger.create({ trigger: list, start: 'top 60%', end: 'bottom 60%', onUpdate: (st) => setProgress(st.progress) });
-    items.forEach((li, i) => window.ScrollTrigger.create({ trigger: li, start: 'top 60%', onEnter: () => setActive(i), onLeaveBack: () => setActive(Math.max(0, i - 1)) }));
+    window.ScrollTrigger.create({
+      trigger: '.benefits__inner', start: 'top 72px', end: '+=' + items.length * 55 + '%', pin: true, scrub: true,
+      onUpdate: (st) => { setProgress(st.progress); setActive(Math.min(items.length - 1, Math.floor(st.progress * items.length))); },
+    });
   });
   setActive(0);
   window.addEventListener('resize', () => { const n = cur; cur = -1; setActive(Math.max(0, n)); }, { passive: true });
@@ -770,4 +800,214 @@ export async function initTransparency() {
     const btn = document.getElementById(`tab-${a.dataset.docTab}`);
     if (btn) setTimeout(() => btn.click(), 50);
   });
+}
+
+/* ---------- DITeQ: as duas patentes, como foram apresentadas no projeto ESF ---------- */
+// palco em canvas com coordenadas lógicas 400×250; redimensiona com o card e só anima quando está na tela
+function stage(card, draw) {
+  const cv = $('canvas', card);
+  const ctx = cv.getContext('2d');
+  let w = 0, seen = false, raf = 0, last = 0;
+  const fit = () => {
+    const r = cv.getBoundingClientRect(); const d = Math.min(2, devicePixelRatio || 1);
+    w = r.width; cv.width = Math.round(r.width * d); cv.height = Math.round(r.height * d);
+    ctx.setTransform((r.width * d) / 400, 0, 0, (r.height * d) / 250, 0, 0);
+  };
+  const loop = (now) => {
+    const dt = Math.min(0.05, (now - last) / 1000 || 0.016); last = now;
+    ctx.clearRect(0, 0, 400, 250); draw(ctx, now / 1000, dt);
+    raf = seen ? requestAnimationFrame(loop) : 0;
+  };
+  const kick = () => { if (!raf && seen) { last = performance.now(); raf = requestAnimationFrame(loop); } };
+  new ResizeObserver(() => { fit(); if (!seen) { ctx.clearRect(0, 0, 400, 250); draw(ctx, performance.now() / 1000, 0); } }).observe(cv);
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; kick(); }).observe(card);
+  return { cv, kick, width: () => w };
+}
+const rrect = (c, x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
+const glowDot = (c, x, y, r, col, a = 1) => {
+  const g = c.createRadialGradient(x, y, 0, x, y, r * 4);
+  g.addColorStop(0, col); g.addColorStop(1, 'transparent');
+  c.globalAlpha = a; c.fillStyle = g; c.beginPath(); c.arc(x, y, r * 4, 0, 7); c.fill(); c.globalAlpha = 1;
+};
+
+export function initPatents() {
+  const optic = $('[data-patent="optica"]');
+  const cond = $('[data-patent="condutivimetro"]');
+
+  if (optic) {
+    // caixinha com LED bicolor: vermelho (5B), verde (5A) e chave de fase (5C), ligada nos 60 Hz da rede.
+    // O rastro é calculado a cada 0,5 ms a partir do movimento: em fase as duas cores somam amarelo;
+    // fora de fase, cada cor acende num meio ciclo e só o balanço separa as duas.
+    const S = { r: false, g: false, f: false, s: false };
+    const done = new Set();
+    const read = $('.patent__read', optic);
+    const hist = []; // posições recentes da caixinha {t, x}
+    let x = 0, amp = 0, drag = null, phase = 0;
+    const RED = '#ff4a3d', GREEN = '#3ee07a', YEL = '#ffd23c';
+    const say = () => {
+      const both = S.r && S.g, moving = S.s || drag;
+      read.textContent = t(!S.r && !S.g ? 'LED apagado. Comece pelo vermelho.'
+        : !both ? (moving ? 'No balanço, o rastro tem uma cor só.' : S.r ? 'Vermelho aceso. Agora some o verde.' : 'Verde aceso.')
+        : !moving ? (S.f ? 'Fora de fase e parado, o LED ainda parece amarelo: as cores se revezam 60 vezes por segundo, rápido demais para o olho.' : 'Vermelho e verde juntos, em fase: o olho vê amarelo. Chacoalhe a caixinha.')
+        : S.f ? 'No balanço, fora de fase, o rastro se abre em verde e vermelho alternados.' : 'No balanço, em fase, o rastro continua amarelo. Agora inverta a fase.');
+      $$('.patent__steps li', optic).forEach((li) => li.classList.toggle('is-done', done.has(li.dataset.step)));
+    };
+    const check = () => {
+      if (S.r) done.add('r');
+      if (S.r && S.g) done.add('g');
+      if (S.r && S.g && (S.s || drag) && !S.f) done.add('s');
+      if (S.r && S.g && (S.s || drag) && S.f) done.add('f');
+      say();
+    };
+    const st = stage(optic, (c, now, dt) => {
+      // balanço automático (chacoalhar) ou arraste com o dedo
+      amp += ((S.s ? 1 : 0) - amp) * Math.min(1, dt * 4);
+      phase += dt * 10 * (amp > 0.01 ? 1 : 0);
+      if (!drag) x = Math.sin(phase) * 100 * amp;
+      hist.push({ t: now, x }); while (hist.length && hist[0].t < now - 0.4) hist.shift();
+      const cx = 200 + x;
+      // cabo até a tomada
+      c.strokeStyle = '#1d1d1f'; c.lineWidth = 4; c.beginPath(); c.moveTo(cx + 70, 205);
+      c.bezierCurveTo(cx + 120, 240, 330, 200, 392, 236); c.stroke();
+      // caixinha
+      const lit = S.r && S.g ? YEL : S.r ? RED : S.g ? GREEN : null;
+      c.save(); c.translate(cx, 0); c.rotate(-x / 2400);
+      c.fillStyle = '#9fa3a9'; rrect(c, -78, 132, 156, 84, 10); c.fill();
+      c.fillStyle = 'rgba(0,0,0,0.18)'; rrect(c, -78, 196, 156, 20, [0, 0, 10, 10]); c.fill();
+      // três chaves alavanca no topo
+      [[-40, S.g], [0, S.r], [40, S.f]].forEach(([kx, on]) => {
+        c.fillStyle = '#2a2b2f'; c.beginPath(); c.arc(kx, 132, 7, Math.PI, 0); c.fill();
+        c.strokeStyle = '#d8dde4'; c.lineWidth = 4; c.lineCap = 'round';
+        c.beginPath(); c.moveTo(kx, 130); c.lineTo(kx + (on ? 9 : -9), 108); c.stroke();
+      });
+      // LED bicolor na frente
+      c.fillStyle = '#18181a'; c.beginPath(); c.arc(0, 168, 13, 0, 7); c.fill();
+      c.fillStyle = lit || '#e8e8e8'; c.beginPath(); c.arc(0, 168, 9, 0, 7); c.fill();
+      c.restore();
+      // rastro de luz (persistência da visão), por cima da caixinha
+      if ((S.r || S.g) && hist.length > 1) {
+        c.globalCompositeOperation = 'lighter';
+        let j = hist.length - 1;
+        for (let s = now; s > now - 0.32; s -= 0.0005) {
+          while (j > 0 && hist[j - 1].t > s) j--;
+          const a = hist[Math.max(0, j - 1)], b = hist[j];
+          const k = b.t === a.t ? 1 : Math.min(1, Math.max(0, (s - a.t) / (b.t - a.t)));
+          const px = 200 + a.x + (b.x - a.x) * k;
+          const half = Math.sin(s * Math.PI * 120) >= 0;
+          const age = 1 - (now - s) / 0.32;
+          c.globalAlpha = 0.16 * age;
+          const dot = (col) => { c.fillStyle = col; c.beginPath(); c.arc(px, 168, 6, 0, 7); c.fill(); };
+          if (S.r && (!S.f || !S.g || half)) dot(RED);
+          if (S.g && (!S.f || !S.r || !half)) dot(GREEN);
+        }
+        c.globalAlpha = 1; c.globalCompositeOperation = 'source-over';
+      }
+      if (lit) glowDot(c, cx, 168, 9, lit, 0.55);
+    });
+    $$('.key', optic).forEach((b) => b.addEventListener('click', () => {
+      const k = b.dataset.k; S[k] = !S[k]; b.setAttribute('aria-pressed', String(S[k]));
+      if (k === 's') b.textContent = t(S.s ? 'Parar' : 'Chacoalhar');
+      check(); st.kick();
+    }));
+    const toX = (e) => { const r = st.cv.getBoundingClientRect(); return ((e.clientX - r.left) / r.width) * 400 - 200; };
+    st.cv.addEventListener('pointerdown', (e) => { drag = { off: x - toX(e) }; st.cv.setPointerCapture(e.pointerId); check(); });
+    st.cv.addEventListener('pointermove', (e) => { if (drag) x = Math.max(-125, Math.min(125, toX(e) + drag.off)); });
+    const up = () => { if (!drag) return; drag = null; phase = Math.asin(Math.max(-1, Math.min(1, x / 100))); amp = Math.min(1, Math.abs(x) / 100); check(); };
+    st.cv.addEventListener('pointerup', up); st.cv.addEventListener('pointercancel', up);
+    say();
+  }
+
+  if (cond) {
+    // condutivímetro: só os íons conduzem. Com o aparelho ligado, cátions seguem para o eletrodo −,
+    // ânions para o +, a corrente corre nos fios e um dos três LEDs acende conforme a quantidade de íons.
+    const read = $('.patent__read', cond);
+    const on = $('[data-a="on"]', cond);
+    const parts = [];
+    let power = false, note = '';
+    const W = { x0: 236, x1: 372, y0: 104, y1: 214 }; // água
+    const E = [262, 346]; // eletrodos − e +
+    const add = (kind) => parts.push({ kind, x: W.x0 + 8 + Math.random() * (W.x1 - W.x0 - 16), y: W.y0 - 30, vy: 60 + Math.random() * 40, vx: 0, ty: W.y0 + 14 + Math.random() * (W.y1 - W.y0 - 24) });
+    const ions = () => parts.filter((p) => p.kind !== 's').length;
+    const level = () => { const n = ions(); return n < 8 ? 0 : n < 20 ? 1 : 2; };
+    const say = () => {
+      const n = ions();
+      const base = !power ? 'Aparelho desligado. Ligue para medir.'
+        : n === 0 ? 'Água destilada: sem íons, praticamente isolante. Nenhum LED acende.'
+        : ['Verde: poucos íons, condutividade de água potável.', 'Amarelo: muitos íons dissolvidos, atenção.', 'Vermelho: condutividade alta, água imprópria para beber.'][level()];
+      read.textContent = (note ? t(note) + ' ' : '') + t(base);
+    };
+    for (let i = 0; i < 4; i++) add(i % 2 ? 'a' : 'c'); parts.forEach((p) => { p.y = p.ty; p.ty = 0; });
+    let flow = 0;
+    const st = stage(cond, (c, now, dt) => {
+      const n = ions();
+      // copo, água e eletrodos
+      c.fillStyle = 'rgba(159,220,255,0.14)'; c.fillRect(W.x0, W.y0, W.x1 - W.x0, W.y1 - W.y0);
+      c.strokeStyle = 'rgba(243,234,216,0.35)'; c.lineWidth = 2;
+      c.beginPath(); c.moveTo(W.x0 - 4, 78); c.lineTo(W.x0 - 4, W.y1 + 4); c.lineTo(W.x1 + 4, W.y1 + 4); c.lineTo(W.x1 + 4, 78); c.stroke();
+      c.strokeStyle = 'rgba(159,220,255,0.5)'; c.beginPath(); c.moveTo(W.x0, W.y0); c.lineTo(W.x1, W.y0); c.stroke();
+      E.forEach((ex, i) => {
+        c.fillStyle = '#d08040'; c.fillRect(ex - 3, 70, 6, 120);
+        c.fillStyle = 'rgba(243,234,216,0.7)'; c.font = '600 13px Inter, sans-serif'; c.textAlign = 'center'; c.fillText(i ? '+' : '−', ex, 62);
+      });
+      // partículas: íons com deriva elétrica; açúcar só agitação térmica
+      parts.forEach((p) => {
+        if (p.ty) { p.y += p.vy * dt; if (p.y >= p.ty) { p.ty = 0; p.vy = 0; } return; } // ainda afundando na água
+        const drift = power && p.kind !== 's' ? (p.kind === 'c' ? -1 : 1) * 26 : 0;
+        p.vx += ((Math.random() - 0.5) * 140 + drift - p.vx) * Math.min(1, dt * 3);
+        p.vy += ((Math.random() - 0.5) * 140 - p.vy) * Math.min(1, dt * 3);
+        p.x += p.vx * dt * (p.kind === 's' ? 0.5 : 1); p.y += p.vy * dt * (p.kind === 's' ? 0.5 : 1);
+        // ao tocar o eletrodo o íon troca a carga e volta para a solução (a corrente continua)
+        if (power && p.kind !== 's' && ((p.kind === 'c' && p.x < E[0]) || (p.kind === 'a' && p.x > E[1]))) { p.x = p.kind === 'c' ? E[1] - 4 : E[0] + 4; p.y = W.y0 + 10 + Math.random() * (W.y1 - W.y0 - 20); }
+        p.x = Math.max(W.x0 + 5, Math.min(W.x1 - 5, p.x)); p.y = Math.max(W.y0 + 6, Math.min(W.y1 - 5, p.y));
+      });
+      parts.forEach((p) => {
+        if (p.kind === 's') {
+          c.strokeStyle = 'rgba(243,234,216,0.75)'; c.lineWidth = 1.5; c.beginPath();
+          for (let k = 0; k < 6; k++) { const a = (k / 6) * Math.PI * 2; c[k ? 'lineTo' : 'moveTo'](p.x + Math.cos(a) * 6.5, p.y + Math.sin(a) * 6.5); }
+          c.closePath(); c.stroke();
+        } else {
+          c.fillStyle = p.kind === 'c' ? '#f2a65a' : '#7fe7f2'; c.beginPath(); c.arc(p.x, p.y, p.kind === 'c' ? 3.6 : 4.6, 0, 7); c.fill();
+        }
+      });
+      // fios com a corrente (pontos andando na proporção dos íons)
+      const cur = power ? Math.min(1, n / 24) : 0;
+      flow += dt * cur * 90;
+      const wires = [[[176, 150], [230, 30], [E[0], 30], [E[0], 70]], [[176, 176], [250, 10], [E[1], 18], [E[1], 70]]];
+      c.lineWidth = 3; c.strokeStyle = '#141416';
+      wires.forEach(([a, b, d, e]) => { c.beginPath(); c.moveTo(...a); c.bezierCurveTo(...b, ...d, ...e); c.stroke(); });
+      if (cur > 0) {
+        c.fillStyle = '#ffd23c';
+        wires.forEach(([a, b, d, e], wi) => {
+          for (let k = 0; k < 6; k++) {
+            let u = ((flow / 140 + k / 6) % 1); if (wi) u = 1 - u;
+            const q = 1 - u, bx = q * q * q * a[0] + 3 * q * q * u * b[0] + 3 * q * u * u * d[0] + u * u * u * e[0];
+            const by = q * q * q * a[1] + 3 * q * q * u * b[1] + 3 * q * u * u * d[1] + u * u * u * e[1];
+            c.globalAlpha = 0.4 + cur * 0.6; c.beginPath(); c.arc(bx, by, 2.2, 0, 7); c.fill();
+          }
+        });
+        c.globalAlpha = 1;
+      }
+      // corpo do aparelho com os três LEDs e a chave
+      c.fillStyle = '#a7abb1'; rrect(c, 24, 118, 160, 92, 12); c.fill();
+      c.fillStyle = 'rgba(0,0,0,0.16)'; rrect(c, 24, 190, 160, 20, [0, 0, 12, 12]); c.fill();
+      const lv = power && n > 0 ? level() : -1;
+      ['#3ee07a', '#ffd23c', '#ff4a3d'].forEach((col, i) => {
+        const lx = 56 + i * 34;
+        c.fillStyle = '#2b2b2e'; c.beginPath(); c.arc(lx, 148, 11, 0, 7); c.fill();
+        c.fillStyle = i === lv ? col : 'rgba(232,232,232,0.35)'; c.beginPath(); c.arc(lx, 148, 7.5, 0, 7); c.fill();
+        if (i === lv) glowDot(c, lx, 148, 8, col, 0.6);
+      });
+      c.fillStyle = '#151517'; rrect(c, 140, 166, 26, 18, 3); c.fill();
+      c.fillStyle = power ? '#3ee07a' : '#3a3a3e'; rrect(c, power ? 153 : 142, 168, 11, 14, 2); c.fill();
+    });
+    $$('.key', cond).forEach((b) => b.addEventListener('click', () => {
+      const a = b.dataset.a; note = '';
+      if (a === 'on') { power = !power; b.setAttribute('aria-pressed', String(power)); b.textContent = t(power ? 'Desligar' : 'Ligar'); }
+      if (a === 'sal') { if (ions() < 40) for (let i = 0; i < 4; i++) add(i % 2 ? 'a' : 'c'); note = 'O sal se dissolve em íons de sódio (+) e cloreto (−).'; }
+      if (a === 'acucar') { if (parts.length < 64) for (let i = 0; i < 3; i++) add('s'); note = 'O açúcar dissolve, mas não forma íons: a leitura não muda.'; }
+      if (a === 'agua') { parts.length = 0; note = 'Água trocada.'; }
+      say(); st.kick();
+    }));
+    say();
+  }
 }

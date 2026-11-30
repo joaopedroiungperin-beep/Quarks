@@ -370,7 +370,7 @@ export function mount(container, { THREE }) {
     w = container.clientWidth; h = container.clientHeight;
     renderer.setSize(w, h, false);
     small = w < 760;
-    const cx = small ? w * 0.5 : w * (w > 1100 ? 0.66 : 0.6), cy = small ? h * 0.62 : h * 0.56;   // y do shader cresce para cima
+    const cx = small ? w * 0.5 : w * (w > 1100 ? 0.66 : 0.6), cy = small ? h * 0.58 : h * 0.56;   // y do shader cresce para cima
     const sc = small ? Math.min(w * 0.38, h * 0.26) : Math.min(w * 0.24, h * 0.34);
     U.uCenter.value.set(cx * DPR, cy * DPR);
     U.uScale.value = sc * DPR;
@@ -391,6 +391,12 @@ export function mount(container, { THREE }) {
     mouse.ty = (b.bottom - e.clientY - U.uCenter.value.y / DPR) / sc;
   };
   window.addEventListener('pointermove', onMove, { passive: true });
+  // no toque, o dedo que desliza pela tela também empurra as partículas
+  const onTouch = (e) => { const p0 = e.touches[0]; if (p0) onMove({ pointerType: 'mouse', clientX: p0.clientX, clientY: p0.clientY }); };
+  const offTouch = () => { mouse.on = false; };
+  window.addEventListener('touchstart', onTouch, { passive: true });
+  window.addEventListener('touchmove', onTouch, { passive: true });
+  window.addEventListener('touchend', offTouch, { passive: true });
 
   /* ---------- só desenha quando o palco está na tela ---------- */
   let visible = true;
@@ -445,7 +451,7 @@ export function mount(container, { THREE }) {
     update(p) { progress = Number.isFinite(p) ? p : 0; },
     resize,
     destroy() {
-      cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener('pointermove', onMove);
+      cancelAnimationFrame(raf); io.disconnect(); window.removeEventListener('pointermove', onMove); window.removeEventListener('touchstart', onTouch); window.removeEventListener('touchmove', onTouch); window.removeEventListener('touchend', offTouch);
       mat.dispose(); renderer.dispose(); renderer.domElement.remove();
     },
   };

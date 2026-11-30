@@ -705,7 +705,7 @@ export function mount(container, { THREE }) {
     camera.aspect = w / Math.max(1, h);
     small = w < 760;
     // a câmera mira o centro da cena: nada é cortado embaixo durante a expansão
-    if (small) { camera.position.set(0, 0.8, 14.5); root.position.set(0, 1.0, 0); }
+    if (small) { camera.position.set(0, 0.8, 13); root.position.set(0, 0.7, 0); }
     else { camera.position.set(0, 0.7, 11); root.position.set(w > 960 ? 1.4 : 0.6, 0.45, 0); }
     camera.lookAt(root.position.x * 0.55, root.position.y - (small ? 1.1 : 0.75), 0);
     camera.updateProjectionMatrix();
@@ -761,7 +761,7 @@ export function mount(container, { THREE }) {
 
     finale.visible = seg === 9 && vis > 0.001;
     if (finale.visible) {
-      finale.scale.setScalar(vis * (small ? 0.58 : 1));   // no celular a órbita cabe na largura
+      finale.scale.setScalar(vis * (small ? 0.74 : 1));   // no celular a órbita cabe na largura
       br.update(t);
       ring.rotation.y = t * 0.22;
       minis.forEach((m, i) => {

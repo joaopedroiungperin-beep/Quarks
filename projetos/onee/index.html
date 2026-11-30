@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DONEE · Quarks</title>
+  <meta name="description" content="DONEE, a divulgação da ONEE 2026 em Sergipe: com visitas a 16 escolas e campanha no Instagram, o Clube de Ciências Quarks ajudou o estado a chegar a 18.747 estudantes inscritos, 288% da meta estadual, e a Energisa Sergipe a liderar as nove distribuidoras da Energisa, com 236% da sua meta.">
+  <meta name="theme-color" content="#060912">
+  <link rel="icon" href="../../assets/brand/quarks-mark.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Unbounded:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../../css/main.css">
+  <link rel="stylesheet" href="../../css/project.css">
+  <script>
+    document.documentElement.classList.add('js', 'intro-seen');
+    try { if (sessionStorage.getItem('q-wormhole') && !matchMedia('(prefers-reduced-motion: reduce)').matches) document.documentElement.classList.add('from-wormhole'); } catch (e) {}
+  </script>
+  <script src="../../vendor/gsap.min.js" defer></script>
+  <script src="../../vendor/ScrollTrigger.min.js" defer></script>
+  <script src="../../vendor/lenis.min.js" defer></script>
+  <script type="module" src="../../js/project.js"></script>
+</head>
+<body data-page="project" data-project="onee">
+
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<canvas class="field" id="field" aria-hidden="true"></canvas>
+<div class="field-fallback" aria-hidden="true"></div>
+<div class="grain" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="nav__brand" href="../../" aria-label="Quarks, página inicial">
+    <svg class="mark" viewBox="10 25 540 363" aria-hidden="true"><use href="#q-mark" x="10" y="25" width="540" height="363"/></svg>
+  </a>
+  <nav class="nav__links" aria-label="Capítulo">
+    <a href="../../">Início</a>
+    <a href="#numeros">Números</a>
+    <a href="#comparativo">Antes e durante</a>
+    <a href="#escolas">Escolas</a>
+    <a href="#digital">Digital</a>
+    <a href="#registros">Fotos</a>
+  </nav>
+  <div class="lang notranslate" data-lang-switch>
+    <button class="lang__btn" type="button" aria-haspopup="true" aria-expanded="false" aria-label="Idioma">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>
+      <span data-lang-current>BR</span>
+    </button>
+    <div class="lang__menu" role="menu" aria-label="Idioma"></div>
+  </div>
+  <a class="btn btn--small btn--ghost nav__back" href="../../#portfolio">← Portfólio</a>
+</header>
+
+<main id="conteudo">
+  <!-- HERO -->
+  <section class="p-hero" data-phase="7">
+    <div class="wrap p-hero__grid">
+      <div>
+        <p class="kicker mono" data-bind="edition">Portfólio</p>
+        <h1 class="h1 display p-hero__title" data-bind="title" data-split>Carregando…</h1>
+        <p class="p-hero__sub" data-bind="subtitle"></p>
+        <div class="p-hero__tags" data-bind="tags"></div>
+        <p class="p-hero__claim" data-reveal><strong>288%</strong> da meta estadual de inscritos em Sergipe</p>
+      </div>
+      <figure class="p-hero__badge p-hero__badge--emblem p-hero__badge--onee" data-reveal><img data-bind="cover" alt="" width="800" height="800"></figure>
+    </div>
+  </section>
+
+  <!-- PALCO DA CENA: barras, circuito pelas escolas, Instagram, professores, lâmpada e ranking (scene.js) -->
+  <section class="stage" id="stage" data-phase="8" aria-label="Experiência interativa do projeto">
+    <div class="stage__pin">
+      <div class="stage__canvas" id="sceneMount"></div>
+      <div class="wrap stage__copy">
+        <p class="kicker mono">Experiência do capítulo</p>
+        <p class="stage__line display" data-stage-line>Agosto: 7.537 inscrições, cerca de 243 por dia</p>
+        <div class="stage__progress mono" aria-hidden="true"><span id="stageNum">00</span>%</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band" id="numeros" data-phase="8">
+    <div class="wrap">
+      <h2 class="h2 display ledger__title" data-split>O que o Quarks entregou, em números</h2>
+      <ul class="stats p-stats p-stats--big" data-bind="stats"></ul>
+      <div class="goals" data-reveal>
+        <h3 class="h3">Duas metas, dois recortes</h3>
+        <dl>
+          <div><dt>288%</dt><dd><strong>Meta estadual.</strong> Compara os 18.747 inscritos de todo o estado com a meta de 6.499 que a ONEE fixou para Sergipe.</dd></div>
+          <div><dt>236%</dt><dd><strong>Meta da distribuidora.</strong> Compara só a área atendida pela Energisa Sergipe, com 15.063 inscritos, com a meta de 6.393 da Energisa. O restante do estado é atendido pela Sulgipe. É esse índice que o painel usa para comparar as distribuidoras.</dd></div>
+        </dl>
+      </div>
+      <p class="p-summary" data-bind="summary" data-reveal></p>
+    </div>
+  </section>
+
+  <!-- ANTES E DURANTE: inscrições por rede, agosto × 1 a 15 de setembro -->
+  <section class="section" id="comparativo" data-phase="8">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div>
+          <h2 class="h2 display" data-split>O crescimento veio de onde houve ação direta</h2>
+        </div>
+        <p class="muted" data-reveal>Inscrições por rede de ensino em agosto, antes da atuação do Quarks, e de 1º a 15 de setembro, durante as visitas e a campanha digital. Fonte: painéis de BI da ONEE.</p>
+      </div>
+      <p class="cmp__legend mono" data-reveal><span class="cmp__key cmp__key--before"></span> Agosto (antes) <span class="cmp__key cmp__key--after"></span> 1º a 15 de setembro (durante)</p>
+      <ul class="cmp" data-bind="compare"></ul>
+      <ul class="axes">
+        <li class="axes__item" data-reveal><span class="axes__day mono">Rede pública</span><h3 class="h3">De 67% para 76%</h3><p>A participação das escolas públicas nas inscrições subiu durante a campanha, e a rede pública fechou com 75% dos inscritos do estado.</p></li>
+        <li class="axes__item" data-reveal><span class="axes__day mono">Escolas rurais</span><h3 class="h3">De 531 para 1.154</h3><p>As inscrições de escolas rurais mais que dobraram, passando de 7% para 10% do total do período.</p></li>
+        <li class="axes__item" data-reveal><span class="axes__day mono">Território</span><h3 class="h3">Sulgipe +65%</h3><p>A área da Sulgipe, que inclui Estância, levada à campanha fora do escopo original, cresceu mais que a da Energisa.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ESCOLAS VISITADAS E O PLANO DE CONTINGÊNCIA -->
+  <section class="section" id="escolas" data-phase="8">
+    <div class="wrap">
+      <h2 class="h2 display" data-split>16 escolas em seis cidades</h2>
+      <ul class="cities">
+        <li class="cities__item" data-reveal><h3 class="h3">Aracaju <span class="mono">11</span></h3><p>Colégio CEA, IFS, Lavoisier, Master, Amadeus, Colégio Jardins, Sesi Augusto Franco, Colégio Vita, Maple Bear 13 de Julho, Purificação e Santa Fé</p></li>
+        <li class="cities__item" data-reveal><h3 class="h3">São Cristóvão <span class="mono">1</span></h3><p>Codap, o Colégio de Aplicação da UFS</p></li>
+        <li class="cities__item" data-reveal><h3 class="h3">Nossa Senhora do Socorro <span class="mono">1</span></h3><p>IFS Campus Socorro</p></li>
+        <li class="cities__item" data-reveal><h3 class="h3">Lagarto <span class="mono">1</span></h3><p>IFS Campus Lagarto</p></li>
+        <li class="cities__item" data-reveal><h3 class="h3">Itabaiana <span class="mono">1</span></h3><p>IFS Campus Itabaiana</p></li>
+        <li class="cities__item" data-reveal><h3 class="h3">Estância <span class="mono">1</span></h3><p>IFS Campus Estância, fora do roteiro original</p></li>
+      </ul>
+      <div class="delivered contingency" data-reveal>
+        <h3 class="h3">Plano de contingência</h3>
+        <p>O roteiro previa 20 escolas. Com a rede estadual em greve, o Quarks levou as visitas a escolas abertas, incluiu Estância e passou a verba da logística de quatro escolas para a campanha no Instagram. Professores e diretores parceiros seguiram divulgando a olimpíada, e a rede estadual cresceu 74%, continuando como a principal origem dos inscritos.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAMPANHA DIGITAL -->
+  <section class="section" id="digital" data-phase="8">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div>
+          <h2 class="h2 display" data-split>“Vamos fazer Sergipe se destacar”</h2>
+        </div>
+        <p class="muted" data-reveal>Carrossel impulsionado só para Sergipe, para estudantes do Ensino Fundamental e Médio, pais e professores, com botão direto para o site da olimpíada.</p>
+      </div>
+      <div class="grid-2 digital">
+        <ol class="funnel" aria-label="Funil da campanha">
+          <li class="funnel__step" style="--w:1" data-reveal><strong data-count="35456">35.456</strong><span>visualizações</span></li>
+          <li class="funnel__step" style="--w:0.78" data-reveal><strong data-count="17361">17.361</strong><span>pessoas alcançadas, cerca de duas exposições cada</span></li>
+          <li class="funnel__step" style="--w:0.5" data-reveal><strong data-count="633">633</strong><span>cliques no link</span></li>
+          <li class="funnel__step" style="--w:0.4" data-reveal><strong data-count="490">490</strong><span>visitas ao site da ONEE, 77% dos cliques</span></li>
+        </ol>
+        <figure class="digital__art" data-reveal>
+          <img src="../../assets/img/projetos/onee/carrossel.webp" alt="Carrossel do Instagram com o lema Vamos fazer Sergipe se destacar e o convite para inscrever a escola na ONEE" width="1348" height="447" loading="lazy">
+          <figcaption class="muted">A arte em carrossel indicava as séries participantes, o que evitou cliques fora do público.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- EDUCADORES -->
+  <section class="section" id="educadores" data-phase="8">
+    <div class="wrap">
+      <h2 class="h2 display" data-split>A rede de professores levou a ONEE além do roteiro</h2>
+      <p class="lead" data-reveal>Para cada escola visitada, cerca de seis escolas tiveram educadores cadastrados. Os picos de cadastro foram em 11 de setembro e no último dia de inscrições.</p>
+      <ul class="stats p-stats p-stats--event" data-bind="eventStats"></ul>
+    </div>
+  </section>
+
+  <!-- FINAL EM BRASÍLIA -->
+  <section class="section" id="final" data-phase="8">
+    <div class="wrap">
+      <h2 class="h2 display" data-split>Sergipe na final nacional</h2>
+      <ul class="axes">
+        <li class="axes__item" data-reveal><span class="axes__day mono">Ensino Fundamental</span><h3 class="h3">8º lugar no Brasil</h3><p>Estudante da Escola Estadual Pedro Valadares, entre os 27 finalistas do país.</p></li>
+        <li class="axes__item" data-reveal><span class="axes__day mono">Ensino Médio</span><h3 class="h3">Finalista nacional</h3><p>Estudante do Centro Estadual de Educação Profissional Prof. Udilson Soares Ribeiro.</p></li>
+        <li class="axes__item" data-reveal><span class="axes__day mono">Rede estadual</span><h3 class="h3">Os dois de escolas públicas</h3><p>Os representantes de Sergipe saíram da rede estadual, a mais afetada pela greve e a que mais inscreveu estudantes.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- LINHA DO TEMPO -->
+  <section class="section" id="entregas" data-phase="8">
+    <div class="wrap">
+      <h2 class="h2 display" data-split>Da meta à final em Brasília</h2>
+      <ol class="journey" data-bind="journey"></ol>
+    </div>
+  </section>
+
+  <!-- FOTOS -->
+  <section class="section" id="registros" data-phase="8">
+    <div class="wrap">
+      <div class="section-head section-head--row">
+        <div>
+          <h2 class="h2 display" data-split>De escola em escola, de 1º a 15 de setembro</h2>
+        </div>
+        <p class="muted" data-reveal>Palestras, murais, reuniões com as coordenações e as escolas visitadas. Toque numa foto para ampliar.</p>
+      </div>
+      <div class="album" data-bind="album"></div>
+    </div>
+  </section>
+
+  <!-- QUEM FEZ ACONTECER -->
+  <section class="section paper" id="instituicoes" data-phase="9">
+    <div class="wrap">
+      <h2 class="h2 display" data-split>Uma olimpíada nacional, um esforço local</h2>
+      <ul class="credits" data-bind="credits"></ul>
+      <div class="p-links" data-bind="links" data-reveal></div>
+      <div class="hero__actions" data-reveal><a class="btn btn--ghost" href="../../#portfolio">Voltar ao portfólio</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="footer footer--slim" data-phase="9">
+  <div class="wrap footer__legal mono">
+    <span>© 2026 Organização Social e Clube de Ciências Quarks</span>
+    <span>CNPJ: 57.914.912/0001-96</span>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="q-mark" viewBox="10 25 540 363">
+    <g fill="none" stroke="currentColor" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"><path d="M143 109A159.9 159.9 0 0 1 414 109" stroke-width="14.5"/><path d="M195 113A111.2 111.2 0 0 1 365 113" stroke-width="14.5"/><path d="M252 115Q280 98 308 119" stroke-width="14.5"/><path d="M173 248A120.2 120.2 0 0 0 387 248" stroke-width="14.5"/><path d="M142 281A165.1 165.1 0 0 0 418 281" stroke-width="14.5"/><path d="M57 144a37.3 37.3 0 1 1 0 74.6a37.3 37.3 0 1 1 0-74.6M69 193L105.5 233"/><path d="M134.3 143.5V185a32.2 32.2 0 0 0 64.4 0V143.5"/><path d="M247 219L279 151Q283 145 291 145H309A23.5 23.5 0 0 1 309 192H290M309 192L324 219"/><path d="M385.5 144V218M459 141L393 190.5M408 180L441 219"/><path d="M536 157C527 145 515 143.5 508 143.5C493 143.5 481 150 481 162C481 177 498 178 512 180C527 182 540 186 540 199C540 212 527 218 509 218C494 218 485 213 480 206"/><path d="M285 150V206" stroke-width="10"/></g><g fill="currentColor"><circle cx="280" cy="54.5" r="6.6"/><circle cx="94.3" cy="109.3" r="9.4"/><circle cx="515.3" cy="108.3" r="7.2"/><circle cx="49.3" cy="260" r="7.3"/><circle cx="430.7" cy="253.3" r="9.8"/><circle cx="476" cy="260" r="7.3"/><circle cx="280" cy="335" r="7.2"/><circle cx="280" cy="378.3" r="7.6"/><circle cx="280" cy="265" r="21.3"/><circle cx="256.7" cy="256.7" r="10.5"/><circle cx="303.3" cy="256.7" r="10.5"/></g>
+  </symbol>
+</svg>
+</body>
+</html>

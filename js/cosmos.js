@@ -601,6 +601,12 @@ export function createCosmos(canvas, { sections = [], mode = 'scroll' } = {}) {
   if (!isTouch) {
     window.addEventListener('pointermove', (e) => { [mouseT.x, mouseT.y] = toQ(e.clientX, e.clientY); mouseT.on = 1; }, { passive: true });
     document.addEventListener('pointerleave', () => { mouseT.on = 0; });
+  } else {
+    // no celular o dedo faz o papel do cursor: enquanto desliza, curva o campo e cria o vórtice
+    const touch = (e) => { const p0 = e.touches[0]; if (p0) { [mouseT.x, mouseT.y] = toQ(p0.clientX, p0.clientY); mouseT.on = 1; } };
+    window.addEventListener('touchstart', touch, { passive: true });
+    window.addEventListener('touchmove', touch, { passive: true });
+    window.addEventListener('touchend', () => { mouseT.on = 0; }, { passive: true });
   }
   document.addEventListener('pointerover', (e) => {
     const a = e.target.closest?.('a[data-wormhole]');
