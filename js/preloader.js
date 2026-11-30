@@ -47,11 +47,13 @@ function build(stage) {
     + `</g><g class="pl-dots" fill="currentColor">${parts.circles(DOTS)}</g>`;
   stage.innerHTML =
     '<div class="pl-halo"></div>'
-    + svg('pl-layer pl-logo', logo)
+    // invisível até o desenho começar: no Android o traço ainda não desenhado deixa a ponta redonda como um ponto
+    + svg('pl-layer pl-logo', logo, 'style="visibility:hidden"')
     + svg('pl-layer pl-spring', `<path d="${springPath()}" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>`)
     + svg('pl-layer pl-mass', `<g fill="currentColor">${parts.circles(NUCLEUS)}</g>`);
   return {
     halo: stage.querySelector('.pl-halo'),
+    logo: stage.querySelector('.pl-logo'),
     spring: stage.querySelector('.pl-spring'),
     mass: stage.querySelector('.pl-mass'),
     arcs: [...stage.querySelectorAll('.pl-arcs path')],
@@ -79,6 +81,7 @@ export function runPreloader() {
 
   if (reducedMotion) {
     n.spring.style.display = 'none';
+    n.logo.style.visibility = 'visible';
     [...n.arcs, ...n.letters].forEach((p) => { p.style.strokeDashoffset = 0; });
     n.dots.forEach((d) => { d.style.opacity = 1; });
     return finish(500);
@@ -132,6 +135,7 @@ export function runPreloader() {
 
 function drawLogo(n, fast) {
   const ease = 'cubic-bezier(.65,0,.35,1)';
+  n.logo.style.visibility = 'visible';
   // a mola se recolhe até o ponto de fixação
   n.spring.animate([{ transform: 'scaleY(1)', opacity: 1 }, { transform: 'scaleY(0.04)', opacity: 0 }],
     { duration: fast ? 150 : 480, easing: 'cubic-bezier(.7,0,.84,0)', fill: 'forwards' });
